@@ -28,6 +28,9 @@
 \newcommand{\cO}{\mathcal{O}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cM}{\mathcal{M}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cJ}{\mathcal{J}}
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\im}{\operatorname{Im}}
 \newcommand{\tr}{\operatorname{tr}}
@@ -42,7 +45,7 @@
 \newcommand{\spanop}{\operatorname{span}}
 \newcommand{\psm}{\partial_{\mathrm{sm}}}
 
-\title{\textbf{Exact Disk Rigidity for Crouzeix's Constant in All Dimensions:\\
+\title{\textbf{Exact Disk Rigidity for Crouzeix's Constant in Every Finite Dimension:\\
 Resolution of Crouzeix's Open Problem 8}}
 \author{Lluis Eriksson}
 \date{December 2026}
@@ -55,11 +58,11 @@ For a nonempty proper open convex domain $\Omega \subsetneq \C$ and an integer $
 \[
 C(\Omega, d) := \sup\bigl\{ \|r(A)\| : A \in M_d(\C),\ W(A) \subset \Omega,\ r \text{ rational with } |r(z)| \le 1 \text{ on } \Omega \bigr\}
 \]
-denote the $d$-dimensional Crouzeix constant of $\Omega$, where $W(A)$ is the numerical range of $A$. In Section 11 of his 2016 monograph (SIAM J. Matrix Anal. Appl. 37(1):420-442, Open Problem 8), Michel Crouzeix asked whether the equality $C(\Omega, d) = 2$ implies that $\Omega$ is a disk, noting that this characterization was known only for $d = 2$. We resolve Crouzeix's Open Problem 8 affirmatively in every finite dimension $d \ge 2$ and for every nonempty proper open convex domain $\Omega \subsetneq \C$ (bounded or unbounded, with no boundary regularity assumptions):
+denote the $d$-dimensional Crouzeix constant of $\Omega$, where $W(A)$ is the numerical range of $A$. In Section 11 of his 2016 paper (SIAM J. Matrix Anal. Appl. 37(1):420-442; arXiv:1601.06159, p. 21, Open Problem 8), Michel Crouzeix asked whether the equality $C(\Omega, d) = 2$ implies that $\Omega$ is a disk, noting that this characterization was known only for $d = 2$. We resolve Crouzeix's Open Problem 8 affirmatively in every finite dimension $d \ge 2$ and for every nonempty proper open convex domain $\Omega \subsetneq \C$ (bounded or unbounded, with no boundary regularity assumptions):
 \[
 C(\Omega, d) = 2 \iff \Omega \text{ is a bounded open disk.}
 \]
-The proof combines four self-contained mechanisms: (i) an exact sum-of-squares equality analysis of the double-layer $2$-dilation telescoping identity at norm $\kappa = 2$, yielding pointwise boundary nullity $P_\Omega(s)(y - f(s)x) = 0$ and immediate exclusion of every unbounded convex domain with positive recession angle via a positive point mass at infinity; (ii) a no-flat-segment rigidity lemma excluding straight boundary edges (including the infinite strip) and enforcing strict convexity; (iii) commutator Schur-complement elimination in the reducing subspace $\spanop\{y, x\}$, proving rationality of the extremal map $f$ and constructing a rational Schwarz function $\cS(z)$ whose pole structure forces $\Omega$ to be a disk (and rules out zero-angle unbounded domains by asymptotic branch comparison); and (iv) an affine-rescaling, Blaschke-selection, and Sylvester-decoupling induction on $d \ge 1$ that eliminates boundary-pinch and splitting sequences without smoothness hypotheses. As a direct corollary, every matrix $A \in M_d(\C)$ ($d \ge 2$) achieving $\psi(A) = 2$ must have a closed disk as its numerical range, which removes the a priori disk hypothesis from Crouzeix's classification of $3 \times 3$ extremizers. The algebraic core, rational witnesses, and non-disk obstructions are independently certified by an AST-verified zero-float exact verifier, 50-digit multiprecision quadrature, an adversarial pytest suite, and 17 constructive Init-only Lean 4.36.0 theorems.
+The proof combines four self-contained mechanisms: (i) an exact sum-of-squares equality analysis of the double-layer $2$-dilation telescoping identity at norm $\kappa = 2$, yielding pointwise boundary nullity $P_\Omega(s)(y - f(s)x) = 0$ and immediate exclusion of every unbounded convex domain with positive recession opening angle via a positive point mass at infinity; (ii) a no-flat-segment rigidity lemma excluding straight boundary edges (including the infinite strip) and enforcing strict convexity; (iii) commutator Schur-complement elimination in the reducing subspace $\cV = \spanop\{y, x\}$, proving rationality of the extremal map $f$ and constructing a rational Schwarz function $\cS(z)$ whose pole structure forces $\Omega$ to be a disk (and rules out zero-angle unbounded domains by asymptotic branch comparison); and (iv) an affine-rescaling, Blaschke-selection, and Sylvester-decoupling induction on $d \ge 1$ that eliminates boundary-pinch and splitting sequences without smoothness hypotheses. As a self-contained corollary, every matrix $A \in M_d(\C)$ ($d \ge 2$) achieving $\psi(A) = 2$ must have a closed disk as its numerical range, and we obtain a direct classification of all $3 \times 3$ matrices satisfying $\psi(A) = 2$ without any a priori disk hypothesis. All analytic and functional-theoretic arguments are proved directly in the paper; the exact algebraic core identities, rational $\Q[\sqrt{2}]$ witnesses, and explicit non-disk test cases are additionally checked by an AST-verified zero-float symbolic verifier, 50-digit multiprecision quadrature, an adversarial pytest suite, and 18 constructive Init-only Lean 4.36.0 theorems.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 47A25, 47A12, 15A60, 30C20, 30J10.\\
@@ -81,17 +84,17 @@ C(\Omega, d) := \sup\bigl\{ \|r(A)\| : A \in M_d(\C),\ W(A) \subset \Omega,\ r \
 \]
 together with $C(\Omega) := \sup_{d \ge 1} C(\Omega, d)$. When $\Omega = D(c, R) := \{z \in \C : |z - c| < R\}$ is a bounded open disk and $d \ge 2$, the matrix $A = \bigl(\begin{smallmatrix} c & 2R \\ 0 & c \end{smallmatrix}\bigr) \oplus c I_{d-2}$ satisfies $W(A) = \overline{D(c, R)}$ and the linear map $r(z) = (z - c)/R$ satisfies $\|r(A)\| = 2$. Combining this with the classical theorem of Okubo and Ando \cite{OkuboAndo1975} on $2$-contractions gives $C(D(c, R), d) = 2$ for every $d \ge 2$. More generally, Crouzeix's 2004 conjecture \cite{Crouzeix2004} asserted that $\psi(A) \le 2$ for all matrices $A$ (hence $C(\Omega, d) \le 2$ for all convex domains $\Omega$ and all $d \ge 1$). Following the landmark $1 + \sqrt{2}$ bound of Crouzeix and Palencia \cite{CrouzeixPalencia2017} and strict non-attainment of $1 + \sqrt{2}$ by Malman, Mashreghi, O'Loughlin, and Ransford \cite{MMOR2025}, Crouzeix's universal bound $C(\Omega, d) \le 2$ was recently established in full generality by Jin \cite{Jin2026} and independently by Lorist and Schwenninger \cite{LoristSchwenninger2026} via a perturbation lemma for $2$-dilations applied to the double-layer potential.
 
-The universal upper bound $C(\Omega, d) \le 2$ leaves wide open the exact geometric rigidity problem posed by Crouzeix in Section 11 of his 2016 survey \cite{Crouzeix2016}:
+The universal upper bound $C(\Omega, d) \le 2$ leaves wide open the exact geometric rigidity problem posed by Crouzeix in Section 11 of his 2016 paper \cite{Crouzeix2016}:
 
 \begin{quote}
-\emph{Open Problem 8 (\cite[Section 11, p. 21]{Crouzeix2016}): Does the condition $C(\Omega, d) = 2$ imply $\Omega$ is a disk? (This is the case if $d = 2$; see \cite{Crouzeix2004}.)}
+\emph{Open Problem 8 (\cite[Section 11; arXiv:1601.06159, p. 21]{Crouzeix2016}): Does the condition $C(\Omega, d) = 2$ imply $\Omega$ is a disk? (This is the case if $d = 2$; see \cite{Crouzeix2004}.)}
 \end{quote}
 
-For $d = 2$, the numerical range $W(A)$ of any $2 \times 2$ matrix is a closed ellipse, and Crouzeix \cite{Crouzeix2004} gave an explicit formula showing that $\psi(A) < 2$ whenever the ellipse is non-circular; combined with his $2 \times 2$ compactness analysis, this established $C(\Omega, 2) = 2 \iff \Omega$ is a disk. For $d \ge 3$, the boundary of $W(A)$ can be an arbitrary algebraic curve of Kippenhahn class $d$, and even proving that $C(\Omega, d)$ is attained by an extremal matrix previously required $C^2$ smoothness of the Riemann map up to $\partial\Omega$ and exclusion of all corners \cite[Theorem 5.1]{Crouzeix2016}. Consequently, Open Problem 8 remained open for all $d \ge 3$ and for arbitrary (possibly non-smooth or unbounded) convex domains.
+For $d = 2$, the numerical range $W(A)$ of any $2 \times 2$ matrix is a closed ellipse, and Crouzeix \cite{Crouzeix2004} gave an explicit formula showing that $\psi(A) < 2$ whenever the ellipse is non-circular; combined with his $2 \times 2$ compactness analysis, this established $C(\Omega, 2) = 2 \iff \Omega$ is a disk. For $d \ge 3$, the boundary of $W(A)$ is a convex algebraic curve associated with the Kippenhahn curve of class $d$ (which need not be an ellipse), and even proving that $C(\Omega, d)$ is attained by an extremal matrix previously required $C^2$ smoothness of the Riemann map up to $\partial\Omega$ and exclusion of all corners \cite[Theorem 5.1]{Crouzeix2016}. Consequently, Open Problem 8 remained open for all $d \ge 3$ and for arbitrary (possibly non-smooth or unbounded) convex domains.
 
 \subsection*{Main results}
 
-In this paper we completely resolve Crouzeix's Open Problem 8 in all dimensions $d \ge 2$ and without any boundary smoothness or boundedness assumptions on $\Omega$.
+In this paper we completely resolve Crouzeix's Open Problem 8 in every finite dimension $d \ge 2$ and without any boundary smoothness or boundedness assumptions on $\Omega$.
 
 \begin{theorem}[Global Disk Rigidity: Resolution of Crouzeix's Open Problem 8]\label{thm:main}
 Let $\Omega \subsetneq \C$ be any nonempty proper open convex domain (bounded or unbounded, with arbitrary boundary), and let $d \ge 2$ be any integer. Then
@@ -107,13 +110,13 @@ Theorem~\ref{thm:main} is derived from two structural theorems of independent in
 Let $\Omega \subsetneq \C$ be a nonempty proper open convex domain, let $d \ge 2$, let $A \in M_d(\C)$ satisfy $W(A) \subset \overline{\Omega}$ and $\sigma(A) \subset \Omega$, and let $f \in H^\infty(\Omega)$ satisfy $\|f\|_{\infty, \Omega} \le 1$. If $\|f(A)\| = 2$, then $\Omega$ is a bounded open disk and $W(A) = \overline{\Omega}$.
 \end{theorem}
 
-As an immediate consequence of Theorem~\ref{thm:main}, we also obtain global disk rigidity for the matrix constant $\psi(A)$ with no spectrum or boundary hypothesis, removing the a priori assumption $W(A) = \overline{\D}$ from Crouzeix's $3 \times 3$ classification \cite[Lemma 10.2]{Crouzeix2016}:
+As a self-contained consequence of Theorem~\ref{thm:main} and our $d = 3$ Schwarz-function analysis, we also obtain global disk rigidity for the matrix constant $\psi(A)$ with no spectrum or boundary hypothesis, together with a direct, self-contained classification of all $3 \times 3$ matrices achieving $\psi(A) = 2$ (removing the a priori assumption $W(A) = \overline{\D}$ from \cite[Lemma 10.2]{Crouzeix2016}):
 
 \begin{corollary}[Global Disk Rigidity of $\psi(A)$ and Unconstrained $3 \times 3$ Classification]\label{cor:psi}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
 \item For every integer $d \ge 2$ and every matrix $A \in M_d(\C)$, if $\psi(A) = 2$, then $W(A)$ is a closed disk of positive radius.
-\item A matrix $A \in M_3(\C)$ satisfies $\psi(A) = 2$ if and only if $A$ is affinely and unitarily equivalent (that is, $A = \lambda_0 I + \alpha U^* A_0 U$ for some $\lambda_0 \in \C$, $\alpha \in \C \setminus \{0\}$, and unitary $U \in U(3)$) to one of Crouzeix's two families \cite[Lemma 10.2]{Crouzeix2016}:
+\item A matrix $A \in M_3(\C)$ satisfies $\psi(A) = 2$ if and only if $A$ is affinely and unitarily equivalent (that is, $A = \lambda_0 I + \gamma U^* A_0 U$ for some $\lambda_0 \in \C$, $\gamma \in \C \setminus \{0\}$, and unitary $U \in U(3)$) to one of Crouzeix's two families:
 \[
 A_0 = \begin{pmatrix} 0 & 0 & 2 \\ 0 & \xi & 0 \\ 0 & 0 & 0 \end{pmatrix}\ (|\xi| \le 1),
 \quad \text{or} \quad
@@ -134,21 +137,21 @@ Let $\Omega \subsetneq \C$ be a nonempty proper open convex domain and let $H^\i
 \[
 C_{H^\infty}(\Omega, d) := \sup\bigl\{ \|f(A)\| : A \in M_d(\C),\ W(A) \subset \Omega,\ f \in H^\infty(\Omega),\ \|f\|_{\infty, \Omega} \le 1 \bigr\}.
 \]
-Clearly $C(\Omega, d) \le C_{H^\infty}(\Omega, d)$, because every rational function bounded by $1$ on $\Omega$ has no poles in $\Omega$ and belongs to $H^\infty(\Omega)$. Furthermore, replacing $W(A) \subset \overline{\Omega}$ by $W(A_\varepsilon) \subset \Omega$ via $A_\varepsilon := (1 - \varepsilon) A + \varepsilon z_0 I$ ($z_0 \in \Omega$, $\varepsilon \in (0, 1)$) leaves the supremum unchanged, and proving $C_{H^\infty}(\Omega, d) < 2$ establishes $C(\Omega, d) < 2$ a fortiori.
+Clearly $C(\Omega, d) \le C_{H^\infty}(\Omega, d)$, because every rational function bounded by $1$ on $\Omega$ has no poles in $\Omega$ and belongs to $H^\infty(\Omega)$. Moreover, for any $A \in M_d(\C)$ satisfying $W(A) \subset \overline{\Omega}$ and $\sigma(A) \subset \Omega$ and any $f \in H^\infty(\Omega)$, fixing $z_0 \in \Omega$ and setting $A_\varepsilon := (1 - \varepsilon) A + \varepsilon z_0 I$ ($\varepsilon \in (0, 1)$) gives $W(A_\varepsilon) \subset \Omega$ and $\lim_{\varepsilon \to 0^+} f(A_\varepsilon) = f(A)$ by the holomorphic functional calculus. Hence the supremum defining $C_{H^\infty}(\Omega, d)$ is unchanged if $W(A) \subset \Omega$ is relaxed to $W(A) \subset \overline{\Omega}$ with $\sigma(A) \subset \Omega$, and proving $C_{H^\infty}(\Omega, d) < 2$ establishes $C(\Omega, d) < 2$ a fortiori.
 
 \subsection{Self-contained 2-dilation telescoping bound and exact equality rigidity}
 
-The starting point of our proof is an exact equality refinement of the perturbation lemma for $\rho$-dilations due to Lorist and Schwenninger \cite[Lemma 1 and Remark 2(ii)]{LoristSchwenninger2026}. We include a complete, self-contained proof displaying the exact sum-of-squares balance at $\kappa = 2$.
+The starting point of our proof is an exact equality refinement of the perturbation lemma for $\rho$-dilations due to Lorist and Schwenninger \cite[Lemma 1 and Remark 2(ii)]{LoristSchwenninger2026}. We include a complete, self-contained proof in finite dimension (the setting of all applications in this paper) displaying the exact sum-of-squares balance at $\kappa = 2$.
 
 \begin{theorem}[Exact Equality Rigidity for 2-Dilations]\label{thm:telescoping}
-Let $\cH$ and $\cK$ be complex Hilbert spaces, let $T \in \mathcal{B}(\cH)$, let $V : \cH \to \cK$ be an isometry ($V^* V = I_{\cH}$), and let $Q \in \mathcal{B}(\cK)$ be a contraction ($\|Q\| \le 1$). Fix $\rho > 0$ and suppose that for every integer $n \ge 1$, the operator
+Let $\cH$ be a finite-dimensional complex Hilbert space, let $\cK$ be a complex Hilbert space, let $T \in \mathcal{B}(\cH)$, let $V : \cH \to \cK$ be an isometry ($V^* V = I_{\cH}$), and let $Q \in \mathcal{B}(\cK)$ be a contraction ($\|Q\| \le 1$). Fix $\rho > 0$ and suppose that for every integer $n \ge 1$, the operator
 \[
 E_n := \rho V^* Q^{*n} V - T^{*n}
 \]
 commutes with $T$ and satisfies $M := \sup_{n \ge 1} \|E_n\| < \infty$.
 \begin{enumerate}[label=(\alph*)]
 \item \textup{(Upper bound.)} One has $\|T\| \le \max\bigl(\rho,\, 1 + \sqrt{\rho / 2}\bigr)$. In particular, for $\rho = 2$, $\|T\| \le 2$.
-\item \textup{(Exact equality rigidity at $\rho = 2$, $\kappa = 2$.)} Suppose $\rho = 2$, $\|T\| = 2$, and there exists a unit vector $x \in \cH$ with $\|Tx\| = 2$. Set $y := \frac{1}{2} Tx$ (so $\|y\| = 1$, $Tx = 2y$, and $T^* y = 2x$). If $\lim_{n \to \infty} \|T^{*n} x\| = 0$, then
+\item \textup{(Exact equality rigidity at $\rho = 2$, $\kappa = 2$.)} Suppose $\rho = 2$, $\|T\| = 2$, and $x \in \cH$ is a unit vector with $\|Tx\| = 2$. Set $y := \frac{1}{2} Tx$ (so $\|y\| = 1$, $Tx = 2y$, and $T^* y = 2x$). If $\lim_{n \to \infty} \|T^{*n} x\| = 0$, then
 \[
 Q^* V y = V x, \qquad Q V x = V y, \qquad T^* x = 0, \qquad \text{and} \qquad x \perp y.
 \]
@@ -156,9 +159,9 @@ Q^* V y = V x, \qquad Q V x = V y, \qquad T^* x = 0, \qquad \text{and} \qquad x 
 \end{theorem}
 
 \begin{proof}
-Set $\kappa := \|T\|$. If $\kappa \le 1$, part~(a) is immediate, so assume $\kappa > 1$. When $\dim \cH < \infty$ (the setting of all applications in this paper), there exists a unit vector $x \in \cH$ with $\|Tx\| = \kappa$, hence $T^* T x = \kappa^2 x$ since $\kappa^2 I - T^* T \ge 0$ and $\langle (\kappa^2 I - T^* T) x, x \rangle = 0$. (For infinite-dimensional $\cH$ in part~(a), passing simultaneously to an ultrapower of $\cH$ and $\cK$ preserves all hypotheses and norm $\|T\|$ while making $T^* T$ norm-attaining.)
+Set $\kappa := \|T\|$. If $\kappa \le 1$, part~(a) is immediate, so assume $\kappa > 1$. Since $\dim \cH < \infty$, there exists a unit vector $x \in \cH$ with $\|Tx\| = \kappa$, hence $T^* T x = \kappa^2 x$ because $\kappa^2 I - T^* T \ge 0$ and $\langle (\kappa^2 I - T^* T) x, x \rangle = 0$.
 
-Define for each integer $n \ge 1$ the real number $m_n := \re\langle E_n T^n x, x \rangle$ and the error vector $u := Q^* V T x - \kappa V x \in \cK$. Because $T^{*n} = \rho V^* Q^{*n} V - E_n$, we have $\|T^n\| = \|T^{*n}\| \le \rho + M$ uniformly in $n$, so $|m_n| \le M(\rho + M)$ is bounded uniformly in $n$. Using that $E_n$ and $E_{n+1}$ commute with $T$, we compute
+Define for each integer $n \ge 1$ the real number $m_n := \re\langle E_n T^n x, x \rangle$ and the error vector $e := Q^* V T x - \kappa V x \in \cK$. Because $T^{*n} = \rho V^* Q^{*n} V - E_n$, we have $\|T^n\| = \|T^{*n}\| \le \rho + M$ uniformly in $n$, so $|m_n| \le M(\rho + M)$ is bounded uniformly in $n$. Using that $E_n$ and $E_{n+1}$ commute with $T$, we compute
 \begin{align*}
 m_n &= \re\langle T^n E_n x, x \rangle = \re\langle E_n x, T^{*n} x \rangle = \rho \re\langle V^* Q^{*n} V x, T^{*n} x \rangle - \|T^{*n} x\|^2, \\
 m_{n+1} &= \re\langle T^n E_{n+1} T x, x \rangle = \re\langle E_{n+1} T x, T^{*n} x \rangle \\
@@ -168,56 +171,56 @@ m_{n+1} &= \re\langle T^n E_{n+1} T x, x \rangle = \re\langle E_{n+1} T x, T^{*n
 where the final step uses $T^* T x = \kappa^2 x$. Forming $\kappa m_n - m_{n+1}$ and completing the square yields
 \begin{align}
 \kappa m_n - m_{n+1}
-&= \kappa(\kappa - 1) \|T^{*n} x\|^2 - \rho \re\langle V^* Q^{*n} u, T^{*n} x \rangle \nonumber \\
-&= \kappa(\kappa - 1) \left\| T^{*n} x - \frac{\rho}{2\kappa(\kappa - 1)} V^* Q^{*n} u \right\|^2
-   + \frac{\rho^2\bigl(\|u\|^2 - \|V^* Q^{*n} u\|^2\bigr)}{4\kappa(\kappa - 1)}
-   - \frac{\rho^2 \|u\|^2}{4\kappa(\kappa - 1)}. \label{eq:step-sos}
+&= \kappa(\kappa - 1) \|T^{*n} x\|^2 - \rho \re\langle V^* Q^{*n} e, T^{*n} x \rangle \nonumber \\
+&= \kappa(\kappa - 1) \left\| T^{*n} x - \frac{\rho}{2\kappa(\kappa - 1)} V^* Q^{*n} e \right\|^2
+   + \frac{\rho^2\bigl(\|e\|^2 - \|V^* Q^{*n} e\|^2\bigr)}{4\kappa(\kappa - 1)}
+   - \frac{\rho^2 \|e\|^2}{4\kappa(\kappa - 1)}. \label{eq:step-sos}
 \end{align}
-Since $\|V^*\| \le 1$ and $\|Q^*\| \le 1$, we have $\|V^* Q^{*n} u\| \le \|u\|$, so the first two terms on the right-hand side of \eqref{eq:step-sos} are nonnegative. Multiplying \eqref{eq:step-sos} by $\kappa^{-n+1}$ and summing over $n = 1, \dots, N$ telescopes to $\kappa m_1 - \kappa^{-N+1} m_{N+1}$. Because $(m_n)$ is bounded and $\kappa > 1$, $\kappa^{-N+1} m_{N+1} \to 0$ as $N \to \infty$, and $\sum_{n=1}^\infty \kappa^{-n+1} = \kappa / (\kappa - 1)$. Therefore
+Since $\|V^*\| \le 1$ and $\|Q^*\| \le 1$, we have $\|V^* Q^{*n} e\| \le \|e\|$, so the first two terms on the right-hand side of \eqref{eq:step-sos} are nonnegative. Multiplying \eqref{eq:step-sos} by $\kappa^{-n+1}$ and summing over $n = 1, \dots, N$ telescopes to $\kappa m_1 - \kappa^{-N+1} m_{N+1}$. Because $(m_n)$ is bounded and $\kappa > 1$, $\kappa^{-N+1} m_{N+1} \to 0$ as $N \to \infty$, and $\sum_{n=1}^\infty \kappa^{-n+1} = \kappa / (\kappa - 1)$. Therefore
 \begin{equation}\label{eq:telescoped}
-\kappa m_1 = -\frac{\rho^2 \|u\|^2}{4(\kappa - 1)^2} + \Sigma,
+\kappa m_1 = -\frac{\rho^2 \|e\|^2}{4(\kappa - 1)^2} + \Sigma,
 \end{equation}
 where $\Sigma \ge 0$ is the nonnegative series
 \[
 \Sigma := \sum_{n=1}^{\infty} \kappa^{-n+1} \left(
-  \kappa(\kappa - 1) \left\| T^{*n} x - \frac{\rho}{2\kappa(\kappa - 1)} V^* Q^{*n} u \right\|^2
-  + \frac{\rho^2\bigl(\|u\|^2 - \|V^* Q^{*n} u\|^2\bigr)}{4\kappa(\kappa - 1)}
+  \kappa(\kappa - 1) \left\| T^{*n} x - \frac{\rho}{2\kappa(\kappa - 1)} V^* Q^{*n} e \right\|^2
+  + \frac{\rho^2\bigl(\|e\|^2 - \|V^* Q^{*n} e\|^2\bigr)}{4\kappa(\kappa - 1)}
 \right).
 \]
-On the other hand, setting $s := \re\langle Q^* V T x, V x \rangle$, the Cauchy-Schwarz inequality gives $s \le \|Q^* V T x\| \|V x\| \le \kappa$, while
+On the other hand, setting $t := \re\langle Q^* V T x, V x \rangle$, the Cauchy-Schwarz inequality gives $t \le \|Q^* V T x\| \|V x\| \le \kappa$, while
 \[
-m_1 = \re\langle (\rho V^* Q^* V - T^*) T x, x \rangle = \rho s - \kappa^2,
+m_1 = \re\langle (\rho V^* Q^* V - T^*) T x, x \rangle = \rho t - \kappa^2,
 \]
 and since $\|V x\| = 1$ and $\|Q^* V T x\|^2 \le \|V T x\|^2 = \kappa^2$,
 \begin{equation}\label{eq:u2-upper}
-\|u\|^2 = \|Q^* V T x\|^2 + \kappa^2 - 2\kappa s \le 2\kappa^2 - 2\kappa s.
+\|e\|^2 = \|Q^* V T x\|^2 + \kappa^2 - 2\kappa t \le 2\kappa^2 - 2\kappa t.
 \end{equation}
 For part~(a), combining \eqref{eq:telescoped} (with $\Sigma \ge 0$) and \eqref{eq:u2-upper} gives
 \[
-\kappa \left( s \left(\rho - \frac{\rho^2}{2(\kappa - 1)^2}\right) - \left(\kappa^2 - \frac{\rho^2 \kappa}{2(\kappa - 1)^2}\right) \right) \ge 0.
+\kappa \left( t \left(\rho - \frac{\rho^2}{2(\kappa - 1)^2}\right) - \left(\kappa^2 - \frac{\rho^2 \kappa}{2(\kappa - 1)^2}\right) \right) \ge 0.
 \]
-If $\kappa > 1 + \sqrt{\rho / 2}$, then $\rho - \frac{\rho^2}{2(\kappa - 1)^2} > 0$, so replacing $s$ by its upper bound $\kappa$ yields $\kappa^2 (\rho - \kappa) \ge 0$, whence $\kappa \le \rho$. Thus $\kappa \le \max\bigl(\rho,\, 1 + \sqrt{\rho / 2}\bigr)$.
+If $\kappa > 1 + \sqrt{\rho / 2}$, then $\rho - \frac{\rho^2}{2(\kappa - 1)^2} > 0$, so replacing $t$ by its upper bound $\kappa$ yields $\kappa^2 (\rho - \kappa) \ge 0$, whence $\kappa \le \rho$. Thus $\kappa \le \max\bigl(\rho,\, 1 + \sqrt{\rho / 2}\bigr)$.
 
-For part~(b), specialize to $\rho = 2$ and $\kappa = 2$. Then $2 s = m_1 + 4$, so \eqref{eq:u2-upper} becomes the exact identity
+For part~(b), specialize to $\rho = 2$ and $\kappa = 2$. Then $2 t = m_1 + 4$, so \eqref{eq:u2-upper} becomes the exact identity
 \[
-\|u\|^2 = \|Q^* V T x\|^2 + 4 - 2(m_1 + 4) = \bigl(\|Q^* V T x\|^2 - \|V T x\|^2\bigr) - 2 m_1,
+\|e\|^2 = \|Q^* V T x\|^2 + 4 - 2(m_1 + 4) = \bigl(\|Q^* V T x\|^2 - \|V T x\|^2\bigr) - 2 m_1,
 \]
-since $\|V T x\|^2 = \|Tx\|^2 = 4$. Adding this identity to \eqref{eq:telescoped} (which reads $2 m_1 = -\|u\|^2 + \Sigma$ at $\rho = \kappa = 2$) cancels $2 m_1$ and $\|u\|^2$ identically, yielding the exact sum-of-squares balance
+since $\|V T x\|^2 = \|Tx\|^2 = 4$. Adding this identity to \eqref{eq:telescoped} (which reads $2 m_1 = -\|e\|^2 + \Sigma$ at $\rho = \kappa = 2$) cancels $2 m_1$ and $\|e\|^2$ identically, yielding the exact sum-of-squares balance
 \begin{equation}\label{eq:exact-sos}
 0 = \bigl(\|V T x\|^2 - \|Q^* V T x\|^2\bigr)
   + \sum_{n=1}^{\infty} 2^{-n+1}\left(
-      2\left\|T^{*n} x - \frac{1}{2} V^* Q^{*n} u\right\|^2
-      + \frac{\|u\|^2 - \|V^* Q^{*n} u\|^2}{2}
+      2\left\|T^{*n} x - \frac{1}{2} V^* Q^{*n} e\right\|^2
+      + \frac{\|e\|^2 - \|V^* Q^{*n} e\|^2}{2}
     \right).
 \end{equation}
 Every term on the right-hand side of \eqref{eq:exact-sos} is nonnegative, so every term vanishes identically. In particular, for every integer $n \ge 1$,
 \[
-T^{*n} x = \frac{1}{2} V^* Q^{*n} u \qquad \text{and} \qquad \|V^* Q^{*n} u\| = \|u\|,
+T^{*n} x = \frac{1}{2} V^* Q^{*n} e \qquad \text{and} \qquad \|V^* Q^{*n} e\| = \|e\|,
 \]
-whence $\|T^{*n} x\| = \frac{1}{2} \|u\|$ for every $n \ge 1$. Since $\lim_{n \to \infty} \|T^{*n} x\| = 0$, we obtain $u = 0$. Therefore:
+whence $\|T^{*n} x\| = \frac{1}{2} \|e\|$ for every $n \ge 1$. Since $\lim_{n \to \infty} \|T^{*n} x\| = 0$, we obtain $e = 0$. Therefore:
 \begin{enumerate}[label=(\roman*)]
-\item $u = Q^* V (2y) - 2 V x = 0 \implies Q^* V y = V x$;
-\item taking $n = 1$ in $T^{*n} x = \frac{1}{2} V^* Q^{*n} u = 0$ gives $T^* x = 0$;
+\item $e = Q^* V (2y) - 2 V x = 0 \implies Q^* V y = V x$;
+\item taking $n = 1$ in $T^{*n} x = \frac{1}{2} V^* Q^{*n} e = 0$ gives $T^* x = 0$;
 \item $\langle y, x \rangle = \frac{1}{2}\langle Tx, x \rangle = \frac{1}{2}\langle x, T^* x \rangle = 0$, so $x \perp y$;
 \item $\|Q V x - V y\|^2 = \|Q V x\|^2 + \|V y\|^2 - 2\re\langle V x, Q^* V y \rangle \le 1 + 1 - 2\|V x\|^2 = 0$, so $Q V x = V y$. \qedhere
 \end{enumerate}
@@ -240,24 +243,27 @@ Because $\Omega \subsetneq \C$ is proper, $\rec(\Omega)$ cannot equal $\C$. Ever
 \item \emph{Salient unbounded convex domain:} $\Omega$ is unbounded and $\rec(\Omega)$ contains no full line; hence $\rec(\Omega) \cap \T$ is a single closed circular arc of angular length $2\alpha \in [0, \pi)$, where $\alpha \in [0, \pi/2)$ is the recession opening half-angle of $\Omega$.
 \item \emph{Bounded convex domain:} $\rec(\Omega) = \{0\}$ and $\Omega$ is bounded.
 \end{enumerate}
-Note that for any half-plane $H$, von Neumann's inequality (via a Cayley transform to $\D$) gives $C_{H^\infty}(H, d) = 1 < 2$, so Case~(1) cannot satisfy $\|f(A)\| = 2$.
+Note that for any half-plane $H$, von Neumann's inequality (via a Cayley transform to $\D$) gives $C_{H^\infty}(H, d) = 1 < 2$, so class~(1) cannot satisfy $\|f(A)\| = 2$.
 
-For any convex domain $\Omega \subsetneq \C$, the boundary $\partial\Omega$ is locally the graph of a convex (hence locally Lipschitz) function. By monotonicity of one-sided derivatives of convex functions, $\partial\Omega$ has a well-defined outward unit normal $n_\Omega(s)$ and counterclockwise unit tangent $\tau_\Omega(s) = i n_\Omega(s)$ at every point of $\psm\Omega := \partial\Omega \setminus \mathcal{C}$, where the corner set $\mathcal{C}$ is at most countable; moreover, $n_\Omega : \psm\Omega \to \T$ is continuous relative to $\psm\Omega$. For $s \in \psm\Omega$, the supporting half-plane inequality reads $\re\bigl(\overline{n_\Omega(s)} w\bigr) \le \re\bigl(\overline{n_\Omega(s)} s\bigr)$ for all $w \in \overline{\Omega}$. Since $\sigma(A) \subset \Omega$, the matrix-valued double-layer potential \cite{DelyonDelyon1999,Crouzeix2007,SchwenningerDeVries2025}
+For any convex domain $\Omega \subsetneq \C$, the boundary $\partial\Omega$ is locally the graph of a convex (hence locally Lipschitz) function. By monotonicity of one-sided derivatives of convex functions, $\partial\Omega$ has a well-defined outward unit normal $n_\Omega(s)$ and counterclockwise unit tangent $\tau_\Omega(s) = i n_\Omega(s)$ at every point of $\psm\Omega := \partial\Omega \setminus \mathcal{N}$, where the corner set $\mathcal{N}$ is at most countable; moreover, $n_\Omega : \psm\Omega \to \T$ is continuous relative to $\psm\Omega$. For $s \in \psm\Omega$, the supporting half-plane inequality reads $\re\bigl(\overline{n_\Omega(s)} z\bigr) \le \re\bigl(\overline{n_\Omega(s)} s\bigr)$ for all $z \in \overline{\Omega}$. Since $\sigma(A) \subset \Omega$, the matrix-valued double-layer potential \cite{DelyonDelyon1999,Crouzeix2007,SchwenningerDeVries2025}
 \[
 P_\Omega(s) := \frac{1}{\pi}\re\bigl(n_\Omega(s)(sI - A)^{-1}\bigr)
 = \frac{1}{2\pi}\Bigl(n_\Omega(s)(sI - A)^{-1} + \overline{n_\Omega(s)}(\bar s I - A^*)^{-1}\Bigr)
 \]
-is well-defined and continuous on $\psm\Omega$, and satisfies $P_\Omega(s) \ge 0$: for any $v \in \C^d$ and $u := (sI - A)^{-1} v$,
+is well-defined and continuous on $\psm\Omega$, and satisfies $P_\Omega(s) \ge 0$: for any $z_1 \in \C^d$ and $z_2 := (sI - A)^{-1} z_1$,
 \begin{equation}\label{eq:P-pos}
-\pi \langle P_\Omega(s) v, v \rangle = \re\bigl(\overline{n_\Omega(s)} \langle (sI - A) u, u \rangle\bigr)
-= \re\bigl(\overline{n_\Omega(s)} s\bigr) \|u\|^2 - \re\bigl(\overline{n_\Omega(s)} \langle A u, u \rangle\bigr) \ge 0.
+\pi \langle P_\Omega(s) z_1, z_1 \rangle = \re\bigl(\overline{n_\Omega(s)} \langle (sI - A) z_2, z_2 \rangle\bigr)
+= \re\bigl(\overline{n_\Omega(s)} s\bigr) \|z_2\|^2 - \re\bigl(\overline{n_\Omega(s)} \langle A z_2, z_2 \rangle\bigr) \ge 0.
 \end{equation}
 
-\begin{lemma}[Blaschke Reduction and Double-Layer Representation]\label{lem:double-layer}
-Assume $\Omega \subsetneq \C$ is in class~(2), (3), or~(4) above, $W(A) \subset \overline{\Omega}$, $\sigma(A) \subset \Omega$, and $f \in H^\infty(\Omega)$ satisfies $\|f\|_{\infty, \Omega} \le 1$ and $\|f(A)\| = 2$. Let $\phi : \Omega \to \D$ be a Riemann map.
+We first record the self-contained bounded-domain double-layer representation and the Schur-Nevanlinna Blaschke reduction on arbitrary proper convex domains.
+
+\begin{lemma}[Universal Bound, Blaschke Reduction, and Double-Layer Representation]\label{lem:double-layer}
+Assume $\Omega \subsetneq \C$ is in class~(2), (3), or~(4) above, $W(A) \subset \overline{\Omega}$, and $\sigma(A) \subset \Omega$. Let $\varphi : \Omega \to \D$ be a Riemann map.
 \begin{enumerate}[label=(\alph*)]
-\item There exists a non-constant finite Blaschke product $B : \D \to \D$ of degree $m \in \{1, \dots, d - 1\}$ such that $f_0 := B \circ \phi$ satisfies $\|f_0(A)\| = 2$. Moreover, $f_0$ extends continuously to $\overline{\Omega}$ with $|f_0(s)| = 1$ for every $s \in \partial\Omega$, and in class~(3) $f_0$ extends continuously to $\overline{\Omega} \cup \{\infty\}$ with a well-defined limit $f_0(\infty) \in \T$.
-\item Replacing $f$ by $f_0$, set $\alpha := 0$ in classes~(2) and~(4), and let $\alpha \in [0, \pi/2)$ be the recession opening half-angle in class~(3). Set $T := f(A)$ and choose unit vectors $x, y \in \C^d$ with $Tx = 2y$ and $T^* y = 2x$. Then $T^* x = 0$, $T y = 0$, $x \perp y$,
+\item \textup{(Universal bound on $H^\infty(\Omega)$.)} Every $g \in H^\infty(\Omega)$ with $\|g\|_{\infty, \Omega} \le 1$ satisfies $\|g(A)\| \le 2$.
+\item \textup{(Self-contained finite Blaschke reduction.)} If $f \in H^\infty(\Omega)$ satisfies $\|f\|_{\infty, \Omega} \le 1$ and $\|f(A)\| = 2$, then there exists a non-constant finite Blaschke product $B : \D \to \D$ of degree $m \in \{1, \dots, d - 1\}$ such that $f_0 := B \circ \varphi$ satisfies $f_0(A) = f(A)$ (hence $\|f_0(A)\| = 2$). Moreover, $f_0$ extends continuously to $\overline{\Omega}$ with $|f_0(s)| = 1$ for every $s \in \partial\Omega$, and in class~(3) $f_0$ extends continuously to $\overline{\Omega} \cup \{\infty\}$ with a well-defined limit $f_0(\infty) \in \T$.
+\item \textup{(Pointwise double-layer nullity and atom at infinity.)} Replacing $f$ by $f_0$, set $\alpha := 0$ in classes~(2) and~(4), and let $\alpha \in [0, \pi/2)$ be the recession opening half-angle in class~(3). Set $T := f(A)$ and choose unit vectors $x, y \in \C^d$ with $Tx = 2y$ and $T^* y = 2x$. Then $T^* x = 0$, $T y = 0$, $x \perp y$,
 \begin{equation}\label{eq:null-boundary}
 P_\Omega(s)\bigl(y - f(s) x\bigr) = 0 \qquad \text{for every } s \in \psm\Omega,
 \end{equation}
@@ -269,53 +275,75 @@ and in class~(3) additionally
 \end{lemma}
 
 \begin{proof}
-(a) First note that for any $g \in H^\infty(\Omega)$ with $\|g\|_{\infty, \Omega} \le 1$, we have $\|g(A)\| \le 2$: fixing $z_0 \in \Omega$ and setting $A_\varepsilon := (1 - \varepsilon) A + \varepsilon z_0 I$ ($\varepsilon \in (0, 1)$), $W(A_\varepsilon)$ is a compact convex subset of $\Omega$, so $W(A_\varepsilon) \subset \Omega_R := \Omega \cap D(0, R)$ for sufficiently large $R$, and the bounded-domain double-layer representation \eqref{eq:UR-identity} below together with Theorem~\ref{thm:telescoping}(a) yields $\|g(A_\varepsilon)\| \le 2$; letting $\varepsilon \to 0^+$ gives $\|g(A)\| \le 2$.
+Translate coordinates so that $0 \in \Omega$. For any $R > \max_{z \in W(A)} |z| + 1$, define the bounded convex domain $\Omega_R := \Omega \cap D(0, R)$ (note $\Omega_R = \Omega$ for large $R$ in class~(4)), so $W(A) \subset \overline{\Omega_R}$ and $\sigma(A) \subset \Omega_R$.
 
-Now choose unit vectors $x, y \in \C^d$ with $\langle f(A) x, y \rangle = 2$. Let $m_A$ be the minimal polynomial of $A$ (of degree $N \le d$). Since $\sigma(A) \subset \Omega$, the matrix $h(\phi(A))$ for $h \in H^\infty(\D)$ depends only on the finite Hermite interpolation jet of $h$ on $\phi(\sigma(A)) \subset \D$ (total multiplicity $N$). By Montel's theorem, the unit ball $\mathcal{B}_1 := \{h \in H^\infty(\D) : \|h\|_\infty \le 1\}$ is compact and convex in the topology of local uniform convergence on $\D$, and the real linear functional $\Lambda(h) := \re\langle h(\phi(A)) x, y \rangle$ is continuous on $\mathcal{B}_1$ and bounded above by $2$, attaining its global maximum $2$ at $f \circ \phi^{-1}$. By the classical Carath\'eodory-Fej\'er and Pick-Nevanlinna extremal theorem \cite[Ch. IV, Theorem 2.1]{Garnett2007} (see also \cite[Section 5]{Crouzeix2016}), an extreme point $B$ of the face maximizing $\Lambda$ on $\mathcal{B}_1$ is a finite Blaschke product of degree $m \le N - 1 \le d - 1$. Since $|\Lambda(c)| = |c \langle x, y \rangle| \le 1 < 2$ for every constant $|c| \le 1$, we have $m \ge 1$, so $f_0 := B \circ \phi$ is non-constant and satisfies $2 \ge \|f_0(A)\| \ge \Lambda(B) = 2$.
-
-For the boundary extension: in class~(4), $\partial\Omega$ is a Jordan curve in $\C$, so Carath\'eodory's theorem gives a homeomorphism $\phi : \overline{\Omega} \to \overline{\D}$. In class~(2), after an affine transformation $\Omega = S_0$, $\phi(z) = \tanh(\frac{\pi}{4} z)$ extends continuously to $\overline{S_0}$ with $|\phi(s)| = 1$ on $\partial S_0$. In class~(3), translate coordinates so that $0 \in \Omega$; the Minkowski gauge functional $p_\Omega(v) := \inf\{t > 0 : v \in t\Omega\}$ is convex (hence continuous on $\C$), vanishes precisely on $\rec(\Omega)$, and is strictly positive on the single open circular arc $\T \setminus \rec(\Omega)$. Thus $\theta \mapsto e^{i\theta} / p_\Omega(e^{i\theta})$ parameterizes $\partial\Omega$ homeomorphically over the open arc $\T \setminus \rec(\Omega)$ with modulus tending to $+\infty$ at both endpoints, so $\partial\Omega \cup \{\infty\}$ is a Jordan curve in the Riemann sphere $\chat$. By Carath\'eodory's theorem on $\chat$, $\phi$ extends to a homeomorphism $\overline{\Omega} \cup \{\infty\} \to \overline{\D}$, so $f_0 = B \circ \phi$ extends continuously to $\overline{\Omega} \cup \{\infty\}$ with $|f_0| = 1$ on $\partial\Omega \cup \{\infty\}$.
-
-(b) Replace $f$ by $f_0$, and translate coordinates so that $0 \in \Omega$. For every $R > \max_{z \in W(A)} |z| + 1$, define the bounded convex domain $\Omega_R := \Omega \cap D(0, R)$ (note $\Omega_R = \Omega$ for large $R$ in class~(4)). Because $\partial\Omega_R$ is a rectifiable Jordan curve, $f \in C(\overline{\Omega_R}) \cap \cO(\Omega_R)$, and $\sigma(A) \subset \Omega_R$, Cauchy's integral formula gives for every integer $n \ge 1$ and $z \in \Omega_R$:
+We first establish the double-layer identity on $\Omega_R$ for any $g \in C(\overline{\Omega_R}) \cap \cO(\Omega_R)$ with $\|g\|_{\infty, \Omega_R} \le 1$. Because $\partial\Omega_R$ is a rectifiable Jordan curve and $\sigma(A) \subset \Omega_R$, Cauchy's integral formula gives for every integer $n \ge 1$ and $z \in \Omega_R$:
 \[
-f(z)^n = \frac{1}{2\pi i}\int_{\partial\Omega_R} \frac{f(s)^n}{s - z}\,ds
-= \frac{1}{2\pi}\int_{\partial\Omega_R} f(s)^n \frac{n_{\Omega_R}(s)}{s - z}\,|ds|.
+g(z)^n = \frac{1}{2\pi i}\int_{\partial\Omega_R} \frac{g(s)^n}{s - z}\,ds
+= \frac{1}{2\pi}\int_{\partial\Omega_R} g(s)^n \frac{n_{\Omega_R}(s)}{s - z}\,|ds|.
 \]
-Define the holomorphic function $\alpha_{\Omega_R}(f^n)(z) := \frac{1}{2\pi i}\int_{\partial\Omega_R} \overline{f(s)}^n (s - z)^{-1}\,ds$ on $\Omega_R$. Adding $f(z)^n$ and $\overline{\alpha_{\Omega_R}(f^n)(z)}$ yields
+Define the conjugate Cauchy transform $\cC_{\Omega_R}(g^n)(z) := \frac{1}{2\pi i}\int_{\partial\Omega_R} \overline{g(s)}^n (s - z)^{-1}\,ds$ on $\Omega_R$. Adding $g(z)^n$ and $\overline{\cC_{\Omega_R}(g^n)(z)}$ yields
 \[
-f(z)^n + \overline{\alpha_{\Omega_R}(f^n)(z)}
-= \int_{\partial\Omega_R} f(s)^n \left(\frac{1}{\pi}\re\frac{n_{\Omega_R}(s)}{s - z}\right)|ds|.
+g(z)^n + \overline{\cC_{\Omega_R}(g^n)(z)}
+= \int_{\partial\Omega_R} g(s)^n \left(\frac{1}{\pi}\re\frac{n_{\Omega_R}(s)}{s - z}\right)|ds|.
 \]
-Since the scalar kernel $\frac{1}{\pi}\re(n_{\Omega_R}(s)/(s - z))$ is nonnegative on $\psm\Omega_R$ and integrates to $2$ (setting $f \equiv 1$, where $\alpha_{\Omega_R}(1) \equiv 1$), and $|f(s)| \le 1$, we obtain the elementary uniform bound
+Since the scalar kernel $\frac{1}{\pi}\re(n_{\Omega_R}(s)/(s - z))$ is nonnegative on $\psm\Omega_R$ and integrates to $2$ (setting $g \equiv 1$, where $\cC_{\Omega_R}(1) \equiv 1$), and $|g(s)| \le 1$, we obtain the elementary uniform bound
 \[
-\bigl|f(z)^n + \overline{\alpha_{\Omega_R}(f^n)(z)}\bigr| \le 2 \implies \bigl|\alpha_{\Omega_R}(f^n)(z)\bigr| \le 3
+\bigl|g(z)^n + \overline{\cC_{\Omega_R}(g^n)(z)}\bigr| \le 2 \implies \bigl|\cC_{\Omega_R}(g^n)(z)\bigr| \le 3
 \qquad \forall z \in \Omega_R,\ \forall R,\ \forall n \ge 1.
 \]
-Fixing a compact positively oriented contour $\Gamma \subset \Omega$ enclosing $\sigma(A)$, for all $R$ large enough that $\Gamma \subset \Omega_R$ we get
-\begin{align*}
-\bigl\|\alpha_{\Omega_R}(f^n)(A)\bigr\|
-&= \left\|\frac{1}{2\pi i}\int_{\Gamma} \alpha_{\Omega_R}(f^n)(z)(zI - A)^{-1}\,dz\right\| \\
-&\le \frac{3\,\operatorname{length}(\Gamma)}{2\pi} \max_{z \in \Gamma}\|(zI - A)^{-1}\| =: M < \infty,
-\end{align*}
-uniformly in both $R$ and $n \ge 1$. Moreover, the matrix Cauchy integral identity reads
+Fixing a compact positively oriented contour $\Gamma \subset \Omega$ enclosing $\sigma(A)$, for all $R$ large enough that $\Gamma \subset \Omega_R$ we obtain
+\begin{align}
+\bigl\|\cC_{\Omega_R}(g^n)(A)\bigr\|
+&= \left\|\frac{1}{2\pi i}\int_{\Gamma} \cC_{\Omega_R}(g^n)(z)(zI - A)^{-1}\,dz\right\| \nonumber \\
+&\le \frac{3\,\operatorname{length}(\Gamma)}{2\pi} \max_{z \in \Gamma}\|(zI - A)^{-1}\| =: M < \infty, \label{eq:unif-M}
+\end{align}
+uniformly in $R$, $n \ge 1$, and $g$. Moreover, the matrix Cauchy integral identity reads
 \begin{equation}\label{eq:UR-identity}
-T^n + \alpha_{\Omega_R}(f^n)(A)^* = \int_{\partial\Omega_R} f(s)^n P_{\Omega_R}(s)\,|ds|.
+g(A)^n + \cC_{\Omega_R}(g^n)(A)^* = \int_{\partial\Omega_R} g(s)^n P_{\Omega_R}(s)\,|ds|.
 \end{equation}
-We now pass to the limit $R \to \infty$ for each fixed $n \ge 1$. In class~(4), $\Omega_R = \Omega$ is stationary for large $R$. In classes~(2) and~(3), write $\partial\Omega_R = (\partial\Omega \cap D(0, R)) \cup \gamma_R$, where $\gamma_R := \Omega \cap \partial D(0, R) = \{R e^{i\theta} : \theta \in I_R\}$. Because $0 \in \Omega$ and $\Omega$ is convex, the angular sets $I_R \subset (-\pi, \pi]$ are monotonically decreasing as $R \to \infty$, with $\bigcap_{R > 0} I_R = \{\theta : e^{i\theta} \in \rec(\Omega)\}$, whose Lebesgue measure equals $2\alpha$ (namely $0$ in class~(2) and $2\alpha \in [0, \pi)$ in class~(3)). On $\gamma_R$, $n_{\Omega_R}(R e^{i\theta}) = e^{i\theta}$ and $|ds| = R\,d\theta$, so
+
+\medskip
+\noindent\emph{Proof of (a).} Let $g \in H^\infty(\Omega)$ satisfy $\|g\|_{\infty, \Omega} \le 1$, and write $g = h \circ \varphi$ with $h \in H^\infty(\D)$, $\|h\|_\infty \le 1$. Fix a single $R > \max_{z \in W(A)} |z| + 1$. For each $r \in (0, 1)$, define the radial dilation $h_r(\zeta) := h(r\zeta)$ and $g_r := h_r \circ \varphi$. Because $h_r$ is holomorphic on $D(0, 1/r) \supset \overline{\D}$ and $\varphi(\Omega_R) \subset \D$, we have $g_r \in C(\overline{\Omega_R}) \cap \cO(\Omega_R)$ with $\|g_r\|_{\infty, \Omega_R} \le 1$ (note that on $\partial\Omega_R$, $\varphi$ extends continuously to $\partial\Omega \cap \overline{D(0, R)}$ as verified in part~(b) below, and stays in $\D$ on $\Omega \cap \partial D(0, R)$). Setting $\mu_R := \frac{1}{2} P_{\Omega_R}(s)\,|ds|$ on $\partial\Omega_R$, we have $\mu_R(\partial\Omega_R) = I$ (by \eqref{eq:UR-identity} with $g \equiv 1$). Let $\cK_R := L^2(\partial\Omega_R, \mu_R)$ (the completion of bounded measurable $\C^d$-valued functions modulo null vectors under $\langle \xi, \eta \rangle_{\cK_R} := \int_{\partial\Omega_R} \langle d\mu_R(s)\,\xi(s), \eta(s) \rangle$), let $V_R : \C^d \to \cK_R$ be the constant isometry, and let $Q_r$ be multiplication by $g_r$ (a contraction on $\cK_R$). By \eqref{eq:UR-identity} and \eqref{eq:unif-M}, $E_n^{(r)} := \cC_{\Omega_R}(g_r^n)(A) = 2 V_R^* Q_r^{*n} V_R - g_r(A)^{*n}$ commutes with $g_r(A)$ and satisfies $\|E_n^{(r)}\| \le M$ uniformly in $n$. Theorem~\ref{thm:telescoping}(a) therefore yields $\|g_r(A)\| \le 2$ for every $r \in (0, 1)$. As $r \to 1^-$, $h_r \to h$ locally uniformly on $\D$, so $g_r \to g$ locally uniformly on $\Omega$; integrating around $\Gamma \subset \Omega$ gives $g_r(A) \to g(A)$, hence $\|g(A)\| \le 2$.
+
+\medskip
+\noindent\emph{Proof of (b).} First verify the boundary extension of $\varphi : \Omega \to \D$: in class~(4), $\partial\Omega$ is a Jordan curve in $\C$, so Carath\'eodory's theorem gives a homeomorphism $\varphi : \overline{\Omega} \to \overline{\D}$. In class~(2), after an affine transformation $\Omega = S_0$, $\varphi(z) = \tanh(\frac{\pi}{4} z)$ extends continuously to $\overline{S_0}$ with $|\varphi(s)| = 1$ on $\partial S_0$. In class~(3), because $0 \in \Omega$, the Minkowski gauge functional $p_\Omega(v) := \inf\{t > 0 : v \in t\Omega\}$ is convex (hence continuous on $\C$), vanishes precisely on $\rec(\Omega)$, and is strictly positive on the single open circular arc $\T \setminus \rec(\Omega)$. Thus $\theta \mapsto e^{i\theta} / p_\Omega(e^{i\theta})$ parameterizes $\partial\Omega$ homeomorphically over $\T \setminus \rec(\Omega)$ with modulus tending to $+\infty$ at both endpoints, so $\partial\Omega \cup \{\infty\}$ is a Jordan curve in the Riemann sphere $\chat$. By Carath\'eodory's theorem on $\chat$, $\varphi$ extends to a homeomorphism $\overline{\Omega} \cup \{\infty\} \to \overline{\D}$.
+
+Now suppose $f \in H^\infty(\Omega)$ satisfies $\|f\|_{\infty, \Omega} \le 1$ and $\|f(A)\| = 2$. Let $m_A(z) = \prod_{j=1}^k (z - \lambda_j)^{\nu_j}$ be the minimal polynomial of $A$, of degree $N := \sum_{j=1}^k \nu_j \le d$, with distinct eigenvalues $\lambda_1, \dots, \lambda_k \in \Omega$. Because $\varphi$ is univalent with $\varphi' \ne 0$ everywhere on $\Omega$, the matrix $W := \varphi(A)$ has distinct eigenvalues $\zeta_j := \varphi(\lambda_j) \in \D$ with the same Jordan-block multiplicities $\nu_j$ (minimal polynomial degree $N$). Consequently, for any $h \in H^\infty(\D)$, the matrix $h(W) = (h \circ \varphi)(A)$ is uniquely determined by the finite Hermite interpolation jet
+\[
+J(h) := \bigl(h^{(r)}(\zeta_j)\bigr)_{1 \le j \le k,\ 0 \le r < \nu_j} \in \C^N.
+\]
+Let $\mathcal{B}_1 := \{h \in H^\infty(\D) : \|h\|_\infty \le 1\}$ and $\cJ := \{J(h) : h \in \mathcal{B}_1\} \subset \C^N$. Let $\mathbf{j}^* := J(f \circ \varphi^{-1}) \in \cJ$, and define the minimal interpolation norm
+\[
+t_* := \inf\bigl\{ \|h\|_\infty : h \in H^\infty(\D),\ J(h) = \mathbf{j}^* \bigr\} \in [0, 1].
+\]
+By Montel's theorem, the infimum $t_*$ is attained by some $h_* \in H^\infty(\D)$ with $J(h_*) = \mathbf{j}^*$ and $\|h_*\|_\infty = t_*$. Clearly $t_* > 0$ (since $h_*(W) = f(A) \ne 0$). If $t_* < 1$, then $g := (t_*^{-1} h_*) \circ \varphi \in H^\infty(\Omega)$ would satisfy $\|g\|_{\infty, \Omega} = 1$ and $\|g(A)\| = t_*^{-1} \|f(A)\| = 2 / t_* > 2$, contradicting part~(a). Hence $t_* = 1$.
+
+We prove by induction on $N \ge 1$ that any $h \in H^\infty(\D)$ achieving minimal interpolation norm $1$ for an $N$-point Hermite divisor $\sum_{j=1}^k \nu_j [\zeta_j]$ in $\D$ is a finite Blaschke product of degree $m \le N - 1$ (cf. \cite[Ch. I, Section 2]{Garnett2007}). For $N = 1$ ($\nu_1 = 1$), minimal norm $1$ forces $|h(\zeta_1)| = 1$, so by the Maximum Modulus Principle $h$ is a unimodular constant (degree $0 = N - 1$). For $N \ge 2$, let $a := h(\zeta_1)$. If $|a| = 1$, then $h \equiv a$ has degree $0 \le N - 1$. If $|a| < 1$, set $m_a(z) := (z - a) / (1 - \bar a z)$ and $b_{\zeta_1}(\zeta) := (\zeta - \zeta_1) / (1 - \bar\zeta_1 \zeta)$, and define
+\[
+h_1(\zeta) := \frac{m_a(h(\zeta))}{b_{\zeta_1}(\zeta)} \in H^\infty(\D).
+\]
+By the Schwarz Lemma, $\|h\|_\infty \le 1$ is equivalent to $\|h_1\|_\infty \le 1$. Since $m_a'(\zeta)$ and $b_{\zeta_1}'(\zeta_1)$ are nonzero, specifying the $N$-jet of $h$ on $\sum_{j=1}^k \nu_j [\zeta_j]$ is bijectively equivalent to specifying the $(N - 1)$-jet of $h_1$ on $(\nu_1 - 1)[\zeta_1] + \sum_{j=2}^k \nu_j [\zeta_j]$. Moreover, $h_1$ must have minimal interpolation norm $1$ for this $(N - 1)$-jet: if some $\tilde h_1 \in H^\infty(\D)$ matched the $(N - 1)$-jet with $\|\tilde h_1\|_\infty = r_1 < 1$, then $\tilde h := m_a^{-1} \circ (b_{\zeta_1} \tilde h_1)$ would match the $N$-jet with $\|\tilde h\|_\infty \le \sup_{|z| \le r_1} |m_a^{-1}(z)| = (r_1 + |a|) / (1 + |a| r_1) < 1$, contradicting $t_* = 1$. By the inductive hypothesis, $h_1$ is a finite Blaschke product of degree $m_1 \le N - 2$. Since a M\"obius automorphism of $\D$ preserves finite Blaschke products and their degrees, $h = m_a^{-1} \circ (b_{\zeta_1} h_1)$ is a finite Blaschke product of degree $m = m_1 + 1 \le N - 1 \le d - 1$.
+
+Applying this to $B := h_*$ gives $f_0 := B \circ \varphi$ satisfying $f_0(A) = B(W) = f(A)$, hence $\|f_0(A)\| = 2$. Because $\|c I\| = |c| \le 1 < 2$ for every constant $|c| \le 1$, we have $m \ge 1$. The boundary continuity and unimodularity of $f_0 = B \circ \varphi$ follow immediately from the boundary extension of $\varphi$ proved above.
+
+\medskip
+\noindent\emph{Proof of (c).} Replace $f$ by $f_0$ and pass to the limit $R \to \infty$ in \eqref{eq:UR-identity} for each fixed $n \ge 1$. In class~(4), $\Omega_R = \Omega$ is stationary for large $R$. In classes~(2) and~(3), write $\partial\Omega_R = (\partial\Omega \cap D(0, R)) \cup \gamma_R$, where $\gamma_R := \Omega \cap \partial D(0, R) = \{R e^{i\theta} : \theta \in I_R\}$. Because $0 \in \Omega$ and $\Omega$ is convex, the angular sets $I_R \subset (-\pi, \pi]$ are monotonically decreasing as $R \to \infty$, with $\bigcap_{R > 0} I_R = \{\theta : e^{i\theta} \in \rec(\Omega)\}$, whose Lebesgue measure equals $2\alpha$ ($0$ in class~(2) and $2\alpha \in [0, \pi)$ in class~(3)). On $\gamma_R$, $n_{\Omega_R}(R e^{i\theta}) = e^{i\theta}$ and $|ds| = R\,d\theta$, so
 \[
 P_{\Omega_R}(R e^{i\theta})\,|ds| = \frac{1}{\pi}\re\bigl((I - R^{-1} e^{-i\theta} A)^{-1}\bigr)\,d\theta = \Bigl(\frac{1}{\pi} I + O(R^{-1})\Bigr)\,d\theta.
 \]
-In class~(2), $|I_R| \to 0$ and $|f| \le 1$, so $\int_{\gamma_R} f(s)^n P_{\Omega_R}(s)\,|ds| \to 0$. In class~(3), $f(R e^{i\theta})^n \to f(\infty)^n$ uniformly for $\theta \in I_R$, so $\int_{\gamma_R} f(s)^n P_{\Omega_R}(s)\,|ds| \to \frac{2\alpha}{\pi} f(\infty)^n I$. Setting $f \equiv 1$ in \eqref{eq:UR-identity} shows that $\int_{\partial\Omega \cap D(0, R)} P_\Omega(s)\,|ds| = 2 I - \int_{\gamma_R} P_{\Omega_R}(s)\,|ds| \uparrow (2 - \frac{2\alpha}{\pi}) I$ monotonically as $R \to \infty$; hence $P_\Omega \ge 0$ is integrable on $\partial\Omega$ with total mass $(2 - \frac{2\alpha}{\pi}) I$, and dominated convergence yields
+In class~(2), $|I_R| \to 0$ and $|f| \le 1$, so $\int_{\gamma_R} f(s)^n P_{\Omega_R}(s)\,|ds| \to 0$. In class~(3), $f(R e^{i\theta})^n \to f(\infty)^n$ uniformly for $\theta \in I_R$, so $\int_{\gamma_R} f(s)^n P_{\Omega_R}(s)\,|ds| \to \frac{2\alpha}{\pi} f(\infty)^n I$. Setting $g \equiv 1$ in \eqref{eq:UR-identity} shows that $\int_{\partial\Omega \cap D(0, R)} P_\Omega(s)\,|ds| = 2 I - \int_{\gamma_R} P_{\Omega_R}(s)\,|ds| \uparrow (2 - \frac{2\alpha}{\pi}) I$ monotonically as $R \to \infty$; hence $P_\Omega \ge 0$ is integrable on $\partial\Omega$ with total mass $(2 - \frac{2\alpha}{\pi}) I$, and dominated convergence yields
 \[
 \lim_{R \to \infty} \int_{\partial\Omega_R} f(s)^n P_{\Omega_R}(s)\,|ds|
 = \int_{\partial\Omega} f(s)^n P_\Omega(s)\,|ds| + \frac{2\alpha}{\pi} f(\infty)^n I.
 \]
-Consequently, by \eqref{eq:UR-identity}, the norm limit $E_n := \lim_{R \to \infty} \alpha_{\Omega_R}(f^n)(A)$ exists in $M_d(\C)$, commutes with $A$ (hence with $T = f(A)$), satisfies $\|E_n\| \le M$ uniformly in $n \ge 1$, and obeys
+Consequently, by \eqref{eq:UR-identity} and \eqref{eq:unif-M}, the norm limit $E_n := \lim_{R \to \infty} \cC_{\Omega_R}(f^n)(A)$ exists in $M_d(\C)$, commutes with $A$ (hence with $T = f(A)$), satisfies $\|E_n\| \le M$ uniformly in $n \ge 1$, and obeys
 \[
 T^n + E_n^* = \int_{\partial\Omega} f(s)^n P_\Omega(s)\,|ds| + \frac{2\alpha}{\pi} f(\infty)^n I \qquad (n \ge 1).
 \]
-Define the positive operator-valued measure $\mu$ on $X := \partial\Omega \cup \{\infty\}$ by $\mu = \frac{1}{2} P_\Omega(s)\,|ds|$ on $\partial\Omega$ and $\mu(\{\infty\}) = \frac{\alpha}{\pi} I$ (zero atom when $\alpha = 0$). Then $\mu(X) = I$. Let $\cK := L^2(X, \mu)$ be the Hilbert space of $\C^d$-valued functions with inner product $\langle g, h \rangle_{\cK} := \int_X \langle d\mu(s)\, g(s), h(s) \rangle$, let $V : \C^d \to \cK$ be the constant isometry $(Vv)(s) \equiv v$, and let $Q : \cK \to \cK$ be multiplication by $f$ (a unitary contraction since $|f| = 1$ on $X$). Then $2 V^* Q^n V = T^n + E_n^*$, so $E_n = 2 V^* Q^{*n} V - T^{*n}$ satisfies every hypothesis of Theorem~\ref{thm:telescoping}.
+Define the positive operator-valued measure $\mu$ on $X := \partial\Omega \cup \{\infty\}$ by $\mu = \frac{1}{2} P_\Omega(s)\,|ds|$ on $\partial\Omega$ and $\mu(\{\infty\}) = \frac{\alpha}{\pi} I$ (zero atom when $\alpha = 0$). Then $\mu(X) = I$. Let $\cK := L^2(X, \mu)$, let $V : \C^d \to \cK$ be the constant isometry, and let $Q : \cK \to \cK$ be multiplication by $f$ (a unitary contraction since $|f| = 1$ on $X$). Then $2 V^* Q^n V = T^n + E_n^*$, so $E_n = 2 V^* Q^{*n} V - T^{*n}$ satisfies every hypothesis of Theorem~\ref{thm:telescoping}.
 
-Because $f$ is non-constant with $\|f\|_{\infty, \Omega} \le 1$ and $\sigma(A) \subset \Omega$, the Maximum Modulus Principle gives $|f(\lambda)| < 1$ for every $\lambda \in \sigma(A)$. Thus the spectral radius $\rho(T^*) = \rho(T) < 1$, whence $\lim_{n \to \infty} \|T^{*n} x\| = 0$. Theorem~\ref{thm:telescoping}(b) applied to $(T, x)$ yields $T^* x = 0$, $x \perp y$, and $Q V x = V y$. Applying the identical argument to $(A^*, \tilde f, \Omega^*)$ where $\Omega^* := \{\bar z : z \in \Omega\}$ and $\tilde f(z) := \overline{f(\bar z)}$ (so $\tilde f(A^*) = T^*$ and $\|T^* y\| = 2$) yields $(T^*)^* y = T y = 0$. Finally, expanding $\|V y - Q V x\|_{\cK}^2 = 0$ gives
+Because $f$ is non-constant with $\|f\|_{\infty, \Omega} \le 1$ and $\sigma(A) \subset \Omega$, the Maximum Modulus Principle gives $|f(\lambda)| < 1$ for every $\lambda \in \sigma(A)$. Thus $\rho(T^*) = \rho(T) < 1$, whence $\lim_{n \to \infty} \|T^{*n} x\| = 0$. Theorem~\ref{thm:telescoping}(b) applied to $(T, x)$ yields $T^* x = 0$, $x \perp y$, and $Q V x = V y$. Applying the identical argument to $(A^*, \tilde f, \Omega^*)$ where $\Omega^* := \{\bar z : z \in \Omega\}$ and $\tilde f(z) := \overline{f(\bar z)}$ (so $\tilde f(A^*) = T^*$ and $\|T^* y\| = 2$) yields $(T^*)^* y = T y = 0$. Finally, expanding $\|V y - Q V x\|_{\cK}^2 = 0$ gives
 \[
 \frac{1}{2}\int_{\partial\Omega} \bigl\langle P_\Omega(s)(y - f(s) x),\, y - f(s) x \bigr\rangle\,|ds|
 + \frac{\alpha}{\pi}\|y - f(\infty) x\|^2 = 0.
@@ -336,63 +364,63 @@ Since $x \perp y$, $\|x\| = \|y\| = 1$, and $|f(\infty)| = 1$, we have $\|y - f(
 We now show that \eqref{eq:null-boundary} forbids any flat segment in $\partial\Omega$. This immediately eliminates the infinite strip $S_0$ (class~(2)), all polygons, and all domains with flat boundary edges, and guarantees strict convexity of $\Omega$.
 
 \begin{lemma}[No-Flat-Segment Rigidity]\label{lem:no-flat}
-Under the hypotheses of Lemma~\ref{lem:double-layer}(b), $\partial\Omega$ contains no non-degenerate line segment. In particular, $\Omega$ cannot be an infinite strip (class~(2)), and $\Omega$ is strictly convex: at every $s \in \psm\Omega$, the supporting line $\{w \in \C : \re(\overline{n_\Omega(s)} w) = \re(\overline{n_\Omega(s)} s)\}$ intersects $\overline{\Omega}$ exclusively at $\{s\}$.
+Under the hypotheses of Lemma~\ref{lem:double-layer}(c), $\partial\Omega$ contains no non-degenerate line segment. In particular, $\Omega$ cannot be an infinite strip (class~(2)), and $\Omega$ is strictly convex: at every $s \in \psm\Omega$, the supporting line $\{z \in \C : \re(\overline{n_\Omega(s)} z) = \re(\overline{n_\Omega(s)} s)\}$ intersects $\overline{\Omega}$ exclusively at $\{s\}$.
 \end{lemma}
 
 \begin{proof}
-Suppose for contradiction that $\partial\Omega$ contains a non-degenerate open line segment $E \subset \psm\Omega$. Along $E$, the outward unit normal $n_0 := n_\Omega(s)$ and the support value $c_0 := \re(\bar n_0 s)$ are constant, and $\re(\bar n_0 w) \le c_0$ for all $w \in \overline{\Omega}$. Hence the Hermitian matrix $H_0 := c_0 I - \re(\bar n_0 A) = c_0 I - \frac{1}{2}(\bar n_0 A + n_0 A^*)$ is positive semidefinite. For every $s \in E$, setting $u(s) := (sI - A)^{-1}(y - f(s) x)$, equations \eqref{eq:P-pos} and \eqref{eq:null-boundary} yield
+Suppose for contradiction that $\partial\Omega$ contains a non-degenerate open line segment $E \subset \psm\Omega$. Along $E$, the outward unit normal $n_0 := n_\Omega(s)$ and the support value $c_0 := \re(\bar n_0 s)$ are constant, and $\re(\bar n_0 z) \le c_0$ for all $z \in \overline{\Omega}$. Hence the Hermitian matrix $H_0 := c_0 I - \re(\bar n_0 A) = c_0 I - \frac{1}{2}(\bar n_0 A + n_0 A^*)$ is positive semidefinite. For every $s \in E$, setting $w(s) := (sI - A)^{-1}(y - f(s) x)$, equations \eqref{eq:P-pos} and \eqref{eq:null-boundary} yield
 \[
-0 = \pi \langle P_\Omega(s)(y - f(s) x), y - f(s) x \rangle = \langle H_0 u(s), u(s) \rangle.
+0 = \pi \langle P_\Omega(s)(y - f(s) x), y - f(s) x \rangle = \langle H_0 w(s), w(s) \rangle.
 \]
 Because $H_0 \ge 0$, this forces $H_0 (sI - A)^{-1}(y - f(s) x) = 0$ for all $s \in E$. Choose an exterior point $z_{\mathrm{ext}} \in \C \setminus \overline{\Omega}$ (which exists since $\Omega \subsetneq \C$ is proper and convex), and define the vector-valued function
 \[
 G(z) := \frac{H_0 \adj(zI - A)\bigl(y - f(z) x\bigr)}{(z - z_{\mathrm{ext}})^d}.
 \]
-Because $\deg\adj(zI - A) \le d - 1 < d$ and $|f| \le 1$ on $\overline{\Omega}$, $G \in C(\overline{\Omega}, \C^d) \cap \cO(\Omega, \C^d)$ is bounded and satisfies $G(z) \to 0$ as $|z| \to \infty$ in $\overline{\Omega}$, while vanishing identically on $E$. Let $\psi := \phi^{-1} : \D \to \Omega$ be the inverse Riemann map; then $H := G \circ \psi$ extends continuously to $\overline{\D}$ (taking value $0$ at the prime ends of $\infty$, namely $\pm 1$ in class~(2) and $\phi(\infty)$ in class~(3)) and vanishes on the non-empty open arc $\phi(E) \subset \T$. Choosing $m \in \N$ large enough that the arc $\phi(E)$ has angular length strictly exceeding $2\pi/m$, each coordinate function $h_j$ of $H$ satisfies $\prod_{k=0}^{m-1} h_j(e^{2\pi i k / m} \zeta) = 0$ for every $\zeta \in \T$, hence identically on $\D$ by the Maximum Modulus Principle. Since $\cO(\D)$ is an integral domain, $h_j \equiv 0$, so $G \equiv 0$ on $\Omega$.
+Because $\deg\adj(zI - A) \le d - 1 < d$ and $|f| \le 1$ on $\overline{\Omega}$, $G \in C(\overline{\Omega}, \C^d) \cap \cO(\Omega, \C^d)$ is bounded and satisfies $G(z) \to 0$ as $|z| \to \infty$ in $\overline{\Omega}$, while vanishing identically on $E$. Then $H := G \circ \varphi^{-1}$ extends continuously to $\overline{\D}$ (taking value $0$ at the prime ends of $\infty$, namely $\pm 1$ in class~(2) and $\varphi(\infty)$ in class~(3)) and vanishes on the non-empty open arc $\varphi(E) \subset \T$. Choosing $m \in \N$ large enough that the arc $\varphi(E)$ has angular length strictly exceeding $2\pi/m$, each coordinate function $h_j$ of $H$ satisfies $\prod_{k=0}^{m-1} h_j(e^{2\pi i k / m} \zeta) = 0$ for every $\zeta \in \T$, hence identically on $\D$ by the Maximum Modulus Principle. Since $\cO(\D)$ is an integral domain, $h_j \equiv 0$, so $G \equiv 0$ on $\Omega$.
 
 Consequently, $H_0 (zI - A)^{-1}(y - f(z) x) = 0$ for all $z \in \Omega \setminus \sigma(A)$. Integrating $z^k H_0 (zI - A)^{-1}(y - f(z) x)\,dz / (2\pi i)$ around a compact positively oriented contour $\Gamma \subset \Omega$ enclosing $\sigma(A)$ gives, for every integer $k \ge 0$,
 \[
 0 = H_0 A^k y - H_0 A^k f(A) x = H_0 A^k (y - 2y) = -H_0 A^k y.
 \]
-Hence the cyclic subspace $\cM := \spanop\{A^k y : k \ge 0\}$ is a nonzero ($y \in \cM$), finite-dimensional $A$-invariant subspace contained in $\ker H_0$. Let $\lambda \in \sigma(A)$ be an eigenvalue of $A|_{\cM}$ with unit eigenvector $v \in \cM \subset \ker H_0$. Then
+Hence the cyclic subspace $\cM := \spanop\{A^k y : k \ge 0\}$ is a nonzero ($y \in \cM$), finite-dimensional $A$-invariant subspace contained in $\ker H_0$. Let $\lambda \in \sigma(A)$ be an eigenvalue of $A|_{\cM}$ with unit eigenvector $v_0 \in \cM \subset \ker H_0$. Then
 \[
-0 = \langle H_0 v, v \rangle = c_0 - \re(\bar n_0 \langle A v, v \rangle) = c_0 - \re(\bar n_0 \lambda),
+0 = \langle H_0 v_0, v_0 \rangle = c_0 - \re(\bar n_0 \langle A v_0, v_0 \rangle) = c_0 - \re(\bar n_0 \lambda),
 \]
 which implies $\lambda \in \partial\Omega$, contradicting $\sigma(A) \subset \Omega$.
 \end{proof}
 
 \subsection{Commutator block elimination and rationality of \texorpdfstring{$f$}{f}}
 
-Extend the orthonormal pair $\{y, x\}$ from Lemma~\ref{lem:double-layer}(b) to an orthonormal basis $\{y, x, e_3, \dots, e_d\}$ of $\C^d$, giving $\C^d = \C y \oplus \C x \oplus \cS^\perp$, where $\cS := \spanop\{y, x\}$ and $\dim \cS^\perp = d - 2$. Because $T y = 0$, $T x = 2y$, $T^* y = 2x$, and $T^* x = 0$, the subspace $\cS$ reduces $T = f(A)$. In this basis, $T$ and $A$ take the block forms
+Extend the orthonormal pair $\{y, x\}$ from Lemma~\ref{lem:double-layer}(c) to an orthonormal basis $\{y, x, e_3, \dots, e_d\}$ of $\C^d$, giving $\C^d = \C y \oplus \C x \oplus \cV^\perp$, where $\cV := \spanop\{y, x\}$ and $\dim \cV^\perp = d - 2$. Because $T y = 0$, $T x = 2y$, $T^* y = 2x$, and $T^* x = 0$, the subspace $\cV$ reduces $T = f(A)$. In this basis, $T$ and $A$ take the block forms
 \begin{equation}\label{eq:block-forms}
-T = f(A) = \begin{pmatrix} 0 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & B \end{pmatrix},
+T = f(A) = \begin{pmatrix} 0 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & T_{22} \end{pmatrix},
 \qquad
 A = \begin{pmatrix} a_{11} & a_{12} & u^* \\ a_{21} & a_{22} & v^* \\ w_1 & w_2 & A_{22} \end{pmatrix},
 \end{equation}
-where $B, A_{22} \in M_{d-2}(\C)$ and $u, v, w_1, w_2 \in \C^{d-2}$ (for $d = 2$, the third block is empty).
+where $T_{22}, A_{22} \in M_{d-2}(\C)$ and $u, v, w_1, w_2 \in \C^{d-2}$ (for $d = 2$, the third block is empty).
 
 \begin{lemma}[Commutator Elimination, Schur Complement, and Rationality of $f$]\label{lem:rational}
-Under the hypotheses of Lemma~\ref{lem:double-layer}(b) (with $\Omega$ in class~(3) with $\alpha = 0$, or in class~(4)):
+Under the hypotheses of Lemma~\ref{lem:double-layer}(c) (with $\Omega$ in class~(3) with $\alpha = 0$, or in class~(4)):
 \begin{enumerate}[label=(\alph*)]
 \item The commutation relation $A T = T A$ holds if and only if
 \begin{equation}\label{eq:comm-rel}
 \begin{gathered}
-a_{21} = 0,\qquad a_{11} = a_{22} =: \lambda_0,\qquad A_{22} B = B A_{22},\\
-B w_1 = 0,\qquad B w_2 = 2 w_1,\qquad v^* B = 0,\qquad u^* B = 2 v^*.
+a_{21} = 0,\qquad a_{11} = a_{22} =: \lambda_0,\qquad A_{22} T_{22} = T_{22} A_{22},\\
+T_{22} w_1 = 0,\qquad T_{22} w_2 = 2 w_1,\qquad v^* T_{22} = 0,\qquad u^* T_{22} = 2 v^*.
 \end{gathered}
 \end{equation}
 \item For all $z \in \C \setminus \sigma(A_{22})$, the $2 \times 2$ Schur complement
 \[
-S(z) := \begin{pmatrix} z - \lambda_0 & -a_{12} \\ 0 & z - \lambda_0 \end{pmatrix}
+M(z) := \begin{pmatrix} z - \lambda_0 & -a_{12} \\ 0 & z - \lambda_0 \end{pmatrix}
 - \begin{pmatrix} u^* \\ v^* \end{pmatrix} (zI - A_{22})^{-1} \begin{pmatrix} w_1 & w_2 \end{pmatrix}
-= \begin{pmatrix} \alpha(z) & \beta(z) \\ \gamma(z) & \delta(z) \end{pmatrix}
+= \begin{pmatrix} p(z) & q(z) \\ r(z) & \tilde p(z) \end{pmatrix}
 \]
-satisfies $\gamma(z) \equiv 0$ and $\alpha(z) \equiv \delta(z)$ identically (with $\alpha(z) = z - \lambda_0$ and $\beta(z) = -a_{12}$ when $d = 2$).
-\item For every $s \in \psm\Omega \setminus \sigma(A_{22})$, the vector $u(s) := (sI - A)^{-1}(y - f(s) x)$ is nonzero, achieves boundary attainment $\langle A u(s), u(s) \rangle / \|u(s)\|^2 = s \in W(A)$, and satisfies $u_2(s) := \langle u(s), x \rangle \ne 0$, $u_1(s) := \langle u(s), y \rangle = \overline{f(s)} u_2(s)$, and
+satisfies $r(z) \equiv 0$ and $p(z) \equiv \tilde p(z)$ identically (with $p(z) = z - \lambda_0$ and $q(z) = -a_{12}$ when $d = 2$).
+\item For every $s \in \psm\Omega \setminus \sigma(A_{22})$, the vector $w(s) := (sI - A)^{-1}(y - f(s) x)$ is nonzero, achieves boundary attainment $\langle A w(s), w(s) \rangle / \|w(s)\|^2 = s \in W(A)$, and satisfies $\omega_2(s) := \langle w(s), x \rangle \ne 0$, $\omega_1(s) := \langle w(s), y \rangle = \overline{f(s)} \omega_2(s)$, and
 \begin{equation}\label{eq:boundary-rat}
-\beta(s) f(s) + 2 \alpha(s) = 0.
+q(s) f(s) + 2 p(s) = 0.
 \end{equation}
-Consequently, $\beta \not\equiv 0$ and $f(z) \equiv -2\alpha(z) / \beta(z)$ is a rational function. Moreover, the $\C^{d-2}$-valued rational function $g(z) := (zI - A_{22})^{-1}(w_1 + f(z) w_2)$ satisfies
+Consequently, $q \not\equiv 0$ and $f(z) \equiv -2 p(z) / q(z)$ is a rational function. Moreover, the $\C^{d-2}$-valued rational function $g(z) := (zI - A_{22})^{-1}(w_1 + f(z) w_2)$ satisfies
 \begin{equation}\label{eq:g-adjoint}
 (\bar s I - A_{22}^*) g(s) = u + f(s) v \qquad \forall s \in \psm\Omega \setminus \sigma(A_{22}).
 \end{equation}
@@ -402,54 +430,58 @@ Consequently, $\beta \not\equiv 0$ and $f(z) \equiv -2\alpha(z) / \beta(z)$ is a
 \begin{proof}
 (a) Direct block multiplication of \eqref{eq:block-forms} gives
 \[
-A T = \begin{pmatrix} 0 & 2 a_{11} & u^* B \\ 0 & 2 a_{21} & v^* B \\ 0 & 2 w_1 & A_{22} B \end{pmatrix},
+A T = \begin{pmatrix} 0 & 2 a_{11} & u^* T_{22} \\ 0 & 2 a_{21} & v^* T_{22} \\ 0 & 2 w_1 & A_{22} T_{22} \end{pmatrix},
 \qquad
-T A = \begin{pmatrix} 2 a_{21} & 2 a_{22} & 2 v^* \\ 0 & 0 & 0 \\ B w_1 & B w_2 & B A_{22} \end{pmatrix}.
+T A = \begin{pmatrix} 2 a_{21} & 2 a_{22} & 2 v^* \\ 0 & 0 & 0 \\ T_{22} w_1 & T_{22} w_2 & T_{22} A_{22} \end{pmatrix}.
 \]
 Equating all nine blocks yields \eqref{eq:comm-rel}.
 
-(b) For $d = 2$ the statement is trivial. For $d \ge 3$ and $z \notin \sigma(A_{22})$, since $B$ commutes with $A_{22}$, $B$ commutes with $(zI - A_{22})^{-1}$. Using $2 w_1 = B w_2$, $v^* B = 0$, and $u^* B = 2 v^*$, we compute
+(b) For $d = 2$ the statement is trivial. For $d \ge 3$ and $z \notin \sigma(A_{22})$, since $T_{22}$ commutes with $A_{22}$, $T_{22}$ commutes with $(zI - A_{22})^{-1}$. Using $2 w_1 = T_{22} w_2$, $v^* T_{22} = 0$, and $u^* T_{22} = 2 v^*$, we compute
 \begin{align*}
-2\gamma(z) &= -v^* (zI - A_{22})^{-1} (2 w_1) = -(v^* B) (zI - A_{22})^{-1} w_2 = 0, \\
-2\bigl(\alpha(z) - \delta(z)\bigr) &= -u^* (zI - A_{22})^{-1} (2 w_1) + 2 v^* (zI - A_{22})^{-1} w_2 \\
-&= -(u^* B) (zI - A_{22})^{-1} w_2 + 2 v^* (zI - A_{22})^{-1} w_2 = 0.
+2 r(z) &= -v^* (zI - A_{22})^{-1} (2 w_1) = -(v^* T_{22}) (zI - A_{22})^{-1} w_2 = 0, \\
+2\bigl(p(z) - \tilde p(z)\bigr) &= -u^* (zI - A_{22})^{-1} (2 w_1) + 2 v^* (zI - A_{22})^{-1} w_2 \\
+&= -(u^* T_{22}) (zI - A_{22})^{-1} w_2 + 2 v^* (zI - A_{22})^{-1} w_2 = 0.
 \end{align*}
 
-(c) Let $s \in \psm\Omega \setminus \sigma(A_{22})$ (which excludes at most countably many points of $\partial\Omega$, hence is dense in $\partial\Omega$). Since $x \perp y$ and $|f(s)| = 1$, $\|y - f(s) x\|^2 = 2 > 0$, so $u(s) = (sI - A)^{-1}(y - f(s) x) \ne 0$. By \eqref{eq:P-pos} and \eqref{eq:null-boundary},
+(c) Let $s \in \psm\Omega \setminus \sigma(A_{22})$ (which excludes at most countably many points of $\partial\Omega$, hence is dense in $\partial\Omega$). Since $x \perp y$ and $|f(s)| = 1$, $\|y - f(s) x\|^2 = 2 > 0$, so $w(s) = (sI - A)^{-1}(y - f(s) x) \ne 0$. By \eqref{eq:P-pos} and \eqref{eq:null-boundary},
 \[
-\re\bigl(\overline{n_\Omega(s)}\,\langle A u(s), u(s)\rangle / \|u(s)\|^2\bigr) = \re\bigl(\overline{n_\Omega(s)} s\bigr).
+\re\bigl(\overline{n_\Omega(s)}\,\langle A w(s), w(s)\rangle / \|w(s)\|^2\bigr) = \re\bigl(\overline{n_\Omega(s)} s\bigr).
 \]
-Because $\langle A u(s), u(s) \rangle / \|u(s)\|^2 \in W(A) \subset \overline{\Omega}$ and $\Omega$ is strictly convex (Lemma~\ref{lem:no-flat}), this forces $\langle A u(s), u(s) \rangle / \|u(s)\|^2 = s$, hence $\langle (sI - A) u(s), u(s) \rangle = \langle y - f(s) x, u(s) \rangle = 0$. Writing $u(s) = (u_1(s), u_2(s), u_\perp(s))^T$ in the basis $\{y, x\} \oplus \cS^\perp$, the orthogonality $\langle y - f(s) x, u(s) \rangle = 0$ reads $\overline{u_1(s)} - f(s) \overline{u_2(s)} = 0$, i.e., $u_1(s) = \overline{f(s)} u_2(s)$.
+Because $\langle A w(s), w(s) \rangle / \|w(s)\|^2 \in W(A) \subset \overline{\Omega}$ and $\Omega$ is strictly convex (Lemma~\ref{lem:no-flat}), this forces $\langle A w(s), w(s) \rangle / \|w(s)\|^2 = s$, hence $\langle (sI - A) w(s), w(s) \rangle = \langle y - f(s) x, w(s) \rangle = 0$. Writing $w(s) = (\omega_1(s), \omega_2(s), w_\perp(s))^T$ in the basis $\{y, x\} \oplus \cV^\perp$, the orthogonality $\langle y - f(s) x, w(s) \rangle = 0$ reads $\overline{\omega_1(s)} - f(s) \overline{\omega_2(s)} = 0$, i.e., $\omega_1(s) = \overline{f(s)} \omega_2(s)$.
 
-We claim $u_2(s) \ne 0$. Indeed, if $u_2(s) = 0$, then $u_1(s) = 0$ as well, and the third block row of $(sI - A) u(s) = (1, -f(s), 0)^T$ reduces to $(sI - A_{22}) u_\perp(s) = 0$; since $s \notin \sigma(A_{22})$, this forces $u_\perp(s) = 0$ and thus $u(s) = 0$, contradiction.
+We claim $\omega_2(s) \ne 0$. Indeed, if $\omega_2(s) = 0$, then $\omega_1(s) = 0$ as well, and the third block row of $(sI - A) w(s) = (1, -f(s), 0)^T$ reduces to $(sI - A_{22}) w_\perp(s) = 0$; since $s \notin \sigma(A_{22})$, this forces $w_\perp(s) = 0$ and thus $w(s) = 0$, contradiction.
 
-Normalize $\tilde u(s) := u(s) / u_2(s) = (\overline{f(s)}, 1, \tilde u_\perp(s))^T$. From \eqref{eq:null-boundary}, multiplying $2\pi P_\Omega(s)(y - f(s) x) = 0$ by $\overline{n_\Omega(s)}$ yields $u(s) + \overline{n_\Omega(s)}^2 (\bar s I - A^*)^{-1}(y - f(s) x) = 0$, so both
+Normalize $\tilde w(s) := w(s) / \omega_2(s) = (\overline{f(s)}, 1, \tilde w_\perp(s))^T$. From \eqref{eq:null-boundary}, multiplying $2\pi P_\Omega(s)(y - f(s) x) = 0$ by $\overline{n_\Omega(s)}$ yields $w(s) + \overline{n_\Omega(s)}^2 (\bar s I - A^*)^{-1}(y - f(s) x) = 0$, so both
 \[
-(sI - A)\tilde u(s) = \frac{1}{u_2(s)}\begin{pmatrix} 1 \\ -f(s) \\ 0 \end{pmatrix}
+(sI - A)\tilde w(s) = \frac{1}{\omega_2(s)}\begin{pmatrix} 1 \\ -f(s) \\ 0 \end{pmatrix}
 \qquad \text{and} \qquad
-(\bar s I - A^*)\tilde u(s) = -\frac{\overline{n_\Omega(s)}^2}{u_2(s)}\begin{pmatrix} 1 \\ -f(s) \\ 0 \end{pmatrix}.
+(\bar s I - A^*)\tilde w(s) = -\frac{\overline{n_\Omega(s)}^2}{\omega_2(s)}\begin{pmatrix} 1 \\ -f(s) \\ 0 \end{pmatrix}.
 \]
-The third block row of the first equation gives $\tilde u_\perp(s) = (sI - A_{22})^{-1}(w_1 \overline{f(s)} + w_2)$. Substituting this into the first two rows yields
+The third block row of the first equation gives $\tilde w_\perp(s) = (sI - A_{22})^{-1}(w_1 \overline{f(s)} + w_2)$. Substituting this into the first two rows yields
 \[
-S(s)\begin{pmatrix} \overline{f(s)} \\ 1 \end{pmatrix}
-= \begin{pmatrix} \alpha(s) & \beta(s) \\ 0 & \alpha(s) \end{pmatrix} \begin{pmatrix} \overline{f(s)} \\ 1 \end{pmatrix}
-= \frac{1}{u_2(s)} \begin{pmatrix} 1 \\ -f(s) \end{pmatrix}.
+M(s)\begin{pmatrix} \overline{f(s)} \\ 1 \end{pmatrix}
+= \begin{pmatrix} p(s) & q(s) \\ 0 & p(s) \end{pmatrix} \begin{pmatrix} \overline{f(s)} \\ 1 \end{pmatrix}
+= \frac{1}{\omega_2(s)} \begin{pmatrix} 1 \\ -f(s) \end{pmatrix}.
 \]
-Row 2 gives $\alpha(s) = -f(s) / u_2(s) \ne 0$, whence $1 / u_2(s) = -\alpha(s) \overline{f(s)}$. Substituting into Row 1 gives $\alpha(s) \overline{f(s)} + \beta(s) = -\alpha(s) \overline{f(s)}$, and multiplying by $f(s)$ (with $|f(s)| = 1$) establishes \eqref{eq:boundary-rat}.
+Row 2 gives $p(s) = -f(s) / \omega_2(s) \ne 0$, whence $1 / \omega_2(s) = -p(s) \overline{f(s)}$. Substituting into Row 1 gives $p(s) \overline{f(s)} + q(s) = -p(s) \overline{f(s)}$, and multiplying by $f(s)$ (with $|f(s)| = 1$) establishes \eqref{eq:boundary-rat}.
 
-Write $\alpha(z) = P_\alpha(z) / D(z)$ and $\beta(z) = P_\beta(z) / D(z)$, where $D(z) := \det(zI - A_{22})$ and $P_\alpha, P_\beta \in \C[z]$. Since $\alpha(s) \ne 0$ and $|f(s)| = 1$ on $\psm\Omega \setminus \sigma(A_{22})$, we have $P_\beta \not\equiv 0$. Pick an exterior point $z_{\mathrm{ext}} \in \C \setminus \overline{\Omega}$, set $N := \max(\deg P_\alpha, \deg P_\beta) + 1$, and define
+Write $p(z) = P_1(z) / D(z)$ and $q(z) = P_2(z) / D(z)$, where $D(z) := \det(zI - A_{22})$ and $P_1, P_2 \in \C[z]$. Since $p(s) \ne 0$ and $|f(s)| = 1$ on $\psm\Omega \setminus \sigma(A_{22})$, we have $P_2 \not\equiv 0$. Pick an exterior point $z_{\mathrm{ext}} \in \C \setminus \overline{\Omega}$, set $L := \max(\deg P_1, \deg P_2) + 1$, and define
 \[
-H(z) := \frac{P_\beta(z) f(z) + 2 P_\alpha(z)}{(z - z_{\mathrm{ext}})^N}.
+H(z) := \frac{P_2(z) f(z) + 2 P_1(z)}{(z - z_{\mathrm{ext}})^L}.
 \]
-Then $H$ is holomorphic on $\Omega$, continuous on $\overline{\Omega}$ (and tends to $0$ as $|z| \to \infty$ in $\overline{\Omega}$ in class~(3)), and vanishes on the dense subset $\psm\Omega \setminus \sigma(A_{22})$ of $\partial\Omega$. Hence $H \circ \phi^{-1} \in C(\overline{\D}) \cap \cO(\D)$ vanishes on all of $\T$, so by the Maximum Modulus Principle $H \equiv 0$ on $\Omega$. Therefore $f(z) \equiv -2\alpha(z) / \beta(z)$ is rational.
+Then $H$ is holomorphic on $\Omega$, continuous on $\overline{\Omega}$ (and tends to $0$ as $|z| \to \infty$ in $\overline{\Omega}$ in class~(3)), and vanishes on the dense subset $\psm\Omega \setminus \sigma(A_{22})$ of $\partial\Omega$. Hence $H \circ \varphi^{-1} \in C(\overline{\D}) \cap \cO(\D)$ vanishes on all of $\T$, so by the Maximum Modulus Principle $H \equiv 0$ on $\Omega$. Therefore $f(z) \equiv -2 p(z) / q(z)$ is rational.
 
-Finally, the third block row of $(\bar s I - A^*) \tilde u(s) = (\ast, \ast, 0)^T$ reads $(\bar s I - A_{22}^*) \tilde u_\perp(s) = u \overline{f(s)} + v$. Multiplying by $f(s)$ and using $f(s) \overline{f(s)} = 1$ gives $g(s) = f(s) \tilde u_\perp(s)$ and \eqref{eq:g-adjoint}.
+Finally, the third block row of $(\bar s I - A^*) \tilde w(s) = (\ast, \ast, 0)^T$ reads $(\bar s I - A_{22}^*) \tilde w_\perp(s) = u \overline{f(s)} + v$. Multiplying by $f(s)$ and using $f(s) \overline{f(s)} = 1$ gives $g(s) = f(s) \tilde w_\perp(s)$ and \eqref{eq:g-adjoint}.
 \end{proof}
 
 \subsection{Rational Schwarz function classification and proof of \texorpdfstring{Theorem~\ref{thm:interior}}{Theorem 1.2}}
 
 \begin{lemma}[Rational Schwarz Function Classification]\label{lem:schwarz}
-Under the hypotheses of Lemma~\ref{lem:rational}, $\Omega$ cannot belong to class~(3) with $\alpha = 0$, and in class~(4) $\Omega$ is an exact open disk $D(\lambda_0, R)$ with $W(A) = \overline{\Omega}$.
+Under the hypotheses of Lemma~\ref{lem:rational}, $\Omega$ cannot belong to class~(3) with $\alpha = 0$, and in class~(4) $\Omega$ is an exact open disk $D(\lambda_0, R)$ with $W(A) = \overline{\Omega}$. Moreover, in class~(4), either $w_1 = w_2 = 0$ (or $u = v = 0$), or else $w_1 = 0$, $v = 0$, $u \ne 0$, $w_2 \ne 0$, and the rational Schwarz function $\cS(z) = \bar\lambda_0 + R^2 / (z - \lambda_0)$ satisfies
+\begin{equation}\label{eq:schwarz-reduced}
+\bigl(\cS(z) I - A_{22}^*\bigr) \tilde g(z) = \frac{a_{12} + u^* \tilde g(z)}{2(z - \lambda_0)}\, u,
+\qquad \tilde g(z) := (zI - A_{22})^{-1} w_2.
+\end{equation}
 \end{lemma}
 
 \begin{proof}
@@ -457,11 +489,11 @@ We divide the analysis into two cases according to the rational $\C^{d-2}$-value
 
 \medskip
 \noindent\textbf{Case 1: $g(z) \equiv 0$.}
-Then $w_1 + f(z) w_2 \equiv 0$. Since $f$ is non-constant, $w_1 = w_2 = 0$, so $\cS = \spanop\{y, x\}$ is $A$-invariant with $A|_{\cS} = \bigl(\begin{smallmatrix} \lambda_0 & a_{12} \\ 0 & \lambda_0 \end{smallmatrix}\bigr)$. Consequently
+Then $w_1 + f(z) w_2 \equiv 0$. Since $f$ is non-constant, $w_1 = w_2 = 0$, so $\cV = \spanop\{y, x\}$ is $A$-invariant with $A|_{\cV} = \bigl(\begin{smallmatrix} \lambda_0 & a_{12} \\ 0 & \lambda_0 \end{smallmatrix}\bigr)$. Consequently
 \[
-\begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = f(A)|_{\cS} = f(A|_{\cS}) = \begin{pmatrix} f(\lambda_0) & a_{12} f'(\lambda_0) \\ 0 & f(\lambda_0) \end{pmatrix},
+\begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = f(A)|_{\cV} = f(A|_{\cV}) = \begin{pmatrix} f(\lambda_0) & a_{12} f'(\lambda_0) \\ 0 & f(\lambda_0) \end{pmatrix},
 \]
-so $f(\lambda_0) = 0$ and $|a_{12}| |f'(\lambda_0)| = 2$. In particular $r := |a_{12}| / 2 > 0$, and $W(A|_{\cS}) = \overline{D(\lambda_0, r)} \subset W(A) \subset \overline{\Omega}$, so the open disk $D(\lambda_0, r)$ is contained in $\Omega$. Let $\phi : \Omega \to \D$ be the Riemann map normalized by $\phi(\lambda_0) = 0$, and define $g_0(\zeta) := \phi(\lambda_0 + r\zeta) : \D \to \D$ and $F := f \circ \phi^{-1} : \D \to \D$. Then $g_0(0) = 0$ and $F(0) = f(\lambda_0) = 0$, so by the Schwarz Lemma $|g_0'(0)| \le 1$ and $|F'(0)| \le 1$. Yet $|F'(0)| \cdot |g_0'(0)| = |(F \circ g_0)'(0)| = r |f'(\lambda_0)| = 1$. Hence $|g_0'(0)| = 1$, which by the equality case of the Schwarz Lemma forces $g_0(\zeta) = e^{i\theta} \zeta$ to be a bijection $\D \to \D$. Thus $\phi(D(\lambda_0, r)) = \D = \phi(\Omega)$, and injectivity of $\phi$ forces $\Omega = D(\lambda_0, r)$, a bounded open disk (ruling out class~(3)). Moreover, $\overline{\Omega} = \overline{D(\lambda_0, r)} = W(A|_{\cS}) \subset W(A) \subset \overline{\Omega}$, so $W(A) = \overline{\Omega}$.
+so $f(\lambda_0) = 0$ and $|a_{12}| |f'(\lambda_0)| = 2$. In particular $R := |a_{12}| / 2 > 0$, and $W(A|_{\cV}) = \overline{D(\lambda_0, R)} \subset W(A) \subset \overline{\Omega}$, so the open disk $D(\lambda_0, R)$ is contained in $\Omega$. Let $\varphi_0 : \Omega \to \D$ be the Riemann map normalized by $\varphi_0(\lambda_0) = 0$, and define $g_0(\zeta) := \varphi_0(\lambda_0 + R\zeta) : \D \to \D$ and $F := f \circ \varphi_0^{-1} : \D \to \D$. Then $g_0(0) = 0$ and $F(0) = f(\lambda_0) = 0$, so by the Schwarz Lemma $|g_0'(0)| \le 1$ and $|F'(0)| \le 1$. Yet $|F'(0)| \cdot |g_0'(0)| = |(F \circ g_0)'(0)| = R |f'(\lambda_0)| = 1$. Hence $|g_0'(0)| = 1$, which by the equality case of the Schwarz Lemma forces $g_0(\zeta) = e^{i\theta} \zeta$ to be a bijection $\D \to \D$. Thus $\varphi_0(D(\lambda_0, R)) = \D = \varphi_0(\Omega)$, and injectivity of $\varphi_0$ forces $\Omega = D(\lambda_0, R)$, a bounded open disk (ruling out class~(3)). Moreover, $\overline{\Omega} = \overline{D(\lambda_0, R)} = W(A|_{\cV}) \subset W(A) \subset \overline{\Omega}$, so $W(A) = \overline{\Omega}$.
 
 \medskip
 \noindent\textbf{Case 2: $g(z) \not\equiv 0$ (so $d \ge 3$).}
@@ -480,7 +512,7 @@ Here $\rec(\Omega) = \R_+ v_0$ is a single ray ($|v_0| = 1$). Rotating $\Omega$ 
 \[
 y_+(x) := \sup\{y \in \R : x + i y \in \Omega\}, \qquad y_-(x) := \inf\{y \in \R : x + i y \in \Omega\}.
 \]
-Both $y_+(x)$ and $y_-(x)$ are finite (otherwise $\pm i \in \rec(\Omega)$, contradicting $\rec(\Omega) = [0, \infty)$), and satisfy $y_+(x) \ge y_0 + \varepsilon$, $y_-(x) \le y_0 - \varepsilon$, so $y_+(x) - y_-(x) \ge 2\varepsilon > 0$ for all $x \ge x_0$. Both points $s_\pm(x) := x + i y_\pm(x)$ lie on $\partial\Omega$, with $|s_\pm(x)| \to \infty$ as $x \to +\infty$. Furthermore, $s_\pm(x) / |s_\pm(x)| \to 1$ as $x \to +\infty$: if a subsequence satisfied $s_\pm(x_k) / |s_\pm(x_k)| \to v \in \T$, then for every $t \ge 0$, $z_0 + t (s_\pm(x_k) - z_0) / |s_\pm(x_k) - z_0| \in \overline{\Omega}$ for large $k$, whence $z_0 + t v \in \overline{\Omega}$, forcing $v \in \rec(\overline{\Omega}) = \rec(\Omega) = [0, \infty)$ and thus $v = 1$.
+Both $y_+(x)$ and $y_-(x)$ are finite (otherwise $\pm i \in \rec(\Omega)$, contradicting $\rec(\Omega) = [0, \infty)$), and satisfy $y_+(x) \ge y_0 + \varepsilon$, $y_-(x) \le y_0 - \varepsilon$, so $y_+(x) - y_-(x) \ge 2\varepsilon > 0$ for all $x \ge x_0$. Both points $s_\pm(x) := x + i y_\pm(x)$ lie on $\partial\Omega$, with $|s_\pm(x)| \to \infty$ as $x \to +\infty$. Furthermore, $s_\pm(x) / |s_\pm(x)| \to 1$ as $x \to +\infty$: if a subsequence satisfied $s_\pm(x_k) / |s_\pm(x_k)| \to v_1 \in \T$, then for every $t \ge 0$, $z_0 + t (s_\pm(x_k) - z_0) / |s_\pm(x_k) - z_0| \in \overline{\Omega}$ for large $k$, whence $z_0 + t v_1 \in \overline{\Omega}$, forcing $v_1 \in \rec(\overline{\Omega}) = \rec(\Omega) = [0, \infty)$ and thus $v_1 = 1$.
 
 Therefore, as $x \to +\infty$,
 \[
@@ -499,48 +531,44 @@ We first note that $\cS$ must have at least one pole in $\Omega$. Otherwise, sin
 \]
 a contradiction.
 
-Next, we prove that $w_1 = 0$ and $v = 0$. Suppose for contradiction that $w_1 \ne 0$, and let $z_0 \in \Omega$ be a pole of $\cS$ of order $p \ge 1$ (meaning $\ord_{z_0}(\cS) = -p \le -1$). Let $m := \ord_{z_0}(g) \in \Z$ be the valuation of the nonzero rational vector function $g$ at $z_0$. On the left-hand side of \eqref{eq:schwarz-vec}, $\ord_{z_0}(\cS g) = m - p < m \le \ord_{z_0}(A_{22}^* g)$, so $\ord_{z_0}((\cS I - A_{22}^*) g) = m - p$. On the right-hand side of \eqref{eq:schwarz-vec}, since $f$ is holomorphic on $\Omega$, $u + f(z) v$ is holomorphic at $z_0$, so its valuation is at least $0$. Hence $m - p \ge 0$, so $m \ge p \ge 1$ and $g(z_0) = 0$. Evaluating $(zI - A_{22}) g(z) = w_1 + f(z) w_2$ at $z = z_0$ gives $w_1 + f(z_0) w_2 = 0$. Applying $B$ and using $B w_1 = 0$ and $B w_2 = 2 w_1$ from \eqref{eq:comm-rel} yields
+Next, we prove that $w_1 = 0$ and $v = 0$. Suppose for contradiction that $w_1 \ne 0$, and let $z_0 \in \Omega$ be a pole of $\cS$ of order $k_0 \ge 1$ (meaning $\ord_{z_0}(\cS) = -k_0 \le -1$). Let $m := \ord_{z_0}(g) \in \Z$ be the valuation of the nonzero rational vector function $g$ at $z_0$. On the left-hand side of \eqref{eq:schwarz-vec}, $\ord_{z_0}(\cS g) = m - k_0 < m \le \ord_{z_0}(A_{22}^* g)$, so $\ord_{z_0}((\cS I - A_{22}^*) g) = m - k_0$. On the right-hand side of \eqref{eq:schwarz-vec}, since $f$ is holomorphic on $\Omega$, $u + f(z) v$ is holomorphic at $z_0$, so its valuation is at least $0$. Hence $m - k_0 \ge 0$, so $m \ge k_0 \ge 1$ and $g(z_0) = 0$. Evaluating $(zI - A_{22}) g(z) = w_1 + f(z) w_2$ at $z = z_0$ gives $w_1 + f(z_0) w_2 = 0$. Applying $T_{22}$ and using $T_{22} w_1 = 0$ and $T_{22} w_2 = 2 w_1$ from \eqref{eq:comm-rel} yields
 \[
-0 = B\bigl(w_1 + f(z_0) w_2\bigr) = 2 f(z_0) w_1.
+0 = T_{22}\bigl(w_1 + f(z_0) w_2\bigr) = 2 f(z_0) w_1.
 \]
 Since $w_1 \ne 0$, this forces $f(z_0) = 0$, which substituted back into $w_1 + f(z_0) w_2 = 0$ gives $w_1 = 0$, contradiction. Therefore $w_1 = 0$.
 
-Applying the exact same argument to the adjoint triple $(A^*, \tilde f, \Omega^*)$ in the basis $\{x, y\} \oplus \cS^\perp$ (where the $(3, 1)$ block of $A^*$ is $v$, and Case~1 for $A^*$ would already prove $\Omega^*$ and hence $\Omega$ is a disk with $u = v = 0$) yields $v = 0$.
+Applying the exact same argument to the adjoint triple $(A^*, \tilde f, \Omega^*)$ in the basis $\{x, y\} \oplus \cV^\perp$ (where the $(3, 1)$ block of $A^*$ is $v$, and Case~1 for $A^*$ gives $u = v = 0$ and proves $\Omega^*$ and hence $\Omega$ is a disk with $W(A) = \overline{\Omega}$) yields either $u = v = 0$ (done) or $v = 0$ with $u \ne 0$.
 
-With $w_1 = 0$ and $v = 0$, we have $w_2 \ne 0$ (since $g \not\equiv 0$) and $u \ne 0$ (else Case~1 for $A^*$ gives the result). Moreover, column~1 of $A$ in \eqref{eq:block-forms} is $(\lambda_0, 0, 0)^T$, so $A y = \lambda_0 y$, whence $\lambda_0 \in \sigma(A) \subset \Omega$. The Schur complement simplifies to $\alpha(z) = z - \lambda_0$ and $\beta(z) = -a_{12} - u^* \tilde g(z)$, where $\tilde g(z) := (zI - A_{22})^{-1} w_2 \not\equiv 0$. Hence
+With $w_1 = 0$, $v = 0$, $u \ne 0$, and $w_2 \ne 0$, column~1 of $A$ in \eqref{eq:block-forms} is $(\lambda_0, 0, 0)^T$, so $A y = \lambda_0 y$, whence $\lambda_0 \in \sigma(A) \subset \Omega$. The Schur complement simplifies to $p(z) = z - \lambda_0$ and $q(z) = -a_{12} - u^* \tilde g(z)$, where $\tilde g(z) := (zI - A_{22})^{-1} w_2 \not\equiv 0$. Hence
 \[
 g(z) = f(z)\,\tilde g(z), \qquad f(z) = \frac{2(z - \lambda_0)}{a_{12} + u^* \tilde g(z)},
 \]
-and \eqref{eq:schwarz-vec} becomes
-\begin{equation}\label{eq:schwarz-reduced}
-\bigl(\cS(z) I - A_{22}^*\bigr) \tilde g(z) = \frac{u}{f(z)} = \frac{a_{12} + u^* \tilde g(z)}{2(z - \lambda_0)}\, u.
-\end{equation}
-Crucially, for every $z_0 \in \C$, the valuation $m := \ord_{z_0}(\tilde g)$ satisfies $m \le 0$: if $m \ge 1$, then $\tilde g(z_0) = 0$, so $w_2 = (z_0 I - A_{22}) \tilde g(z_0) = 0$, contradicting $w_2 \ne 0$. Now let $z_0 \in \Omega$ be any pole of $\cS$ of order $p \ge 1$. Comparing valuations at $z_0$ in \eqref{eq:schwarz-reduced}:
+and \eqref{eq:schwarz-vec} reduces to \eqref{eq:schwarz-reduced}. Crucially, for every $z_0 \in \C$, the valuation $m := \ord_{z_0}(\tilde g)$ satisfies $m \le 0$: if $m \ge 1$, then $\tilde g(z_0) = 0$, so $w_2 = (z_0 I - A_{22}) \tilde g(z_0) = 0$, contradicting $w_2 \ne 0$. Now let $z_0 \in \Omega$ be any pole of $\cS$ of order $k_0 \ge 1$. Comparing valuations at $z_0$ in \eqref{eq:schwarz-reduced}:
 \begin{itemize}
-\item The left-hand side has valuation $\ord_{z_0}(\cS \tilde g) = m - p$ (as $m - p < m \le \ord_{z_0}(A_{22}^* \tilde g)$).
+\item The left-hand side has valuation $\ord_{z_0}(\cS \tilde g) = m - k_0$ (as $m - k_0 < m \le \ord_{z_0}(A_{22}^* \tilde g)$).
 \item Since $m \le 0$, $\ord_{z_0}(a_{12} + u^* \tilde g) \ge \min(0, m) = m$, so the right-hand side has valuation at least $m - 1$ if $z_0 = \lambda_0$ and at least $m$ if $z_0 \ne \lambda_0$.
 \end{itemize}
-Comparing the two sides yields $m - p \ge m$ (contradicting $p \ge 1$) for $z_0 \ne \lambda_0$, and $m - p \ge m - 1$ (so $p = 1$) for $z_0 = \lambda_0$. Thus $\cS$ has no poles in $\overline{\Omega} \setminus \{\lambda_0\}$ and has a unique simple pole in $\Omega$, located at $\lambda_0 \in \Omega$.
+Comparing the two sides yields $m - k_0 \ge m$ (contradicting $k_0 \ge 1$) for $z_0 \ne \lambda_0$, and $m - k_0 \ge m - 1$ (so $k_0 = 1$) for $z_0 = \lambda_0$. Thus $\cS$ has no poles in $\overline{\Omega} \setminus \{\lambda_0\}$ and has a unique simple pole in $\Omega$, located at $\lambda_0 \in \Omega$.
 
-Finally, let $\psi : \D \to \Omega$ be the Riemann map normalized by $\psi(0) = \lambda_0$ and $\psi'(0) > 0$, extending to a homeomorphism $\overline{\D} \to \overline{\Omega}$ by Carath\'eodory's theorem. Because $\psi$ is univalent with $\psi'(0) \ne 0$ and $\cS$ has only a simple pole at $\lambda_0 = \psi(0)$ in $\overline{\Omega}$, the function $h(\zeta) := \zeta\, \cS(\psi(\zeta))$ has a removable singularity at $\zeta = 0$ and extends to $C(\overline{\D}) \cap \cO(\D)$, satisfying $h(\zeta) = \zeta\,\overline{\psi(\zeta)}$ for every $\zeta \in \T$. Expanding $\psi(\zeta) = \sum_{n=0}^{\infty} a_n \zeta^n$ in $\D$ (with $a_0 = \lambda_0$ and $a_1 = \psi'(0) > 0$), Cauchy's theorem gives for every integer $n \ge 2$:
+Finally, let $\varphi_0^{-1} : \D \to \Omega$ be the inverse Riemann map normalized by $\varphi_0^{-1}(0) = \lambda_0$ and $(\varphi_0^{-1})'(0) > 0$, extending to a homeomorphism $\overline{\D} \to \overline{\Omega}$ by Carath\'eodory's theorem. Because $\varphi_0^{-1}$ is univalent with nonzero derivative at $0$ and $\cS$ has only a simple pole at $\lambda_0 = \varphi_0^{-1}(0)$ in $\overline{\Omega}$, the function $h(\zeta) := \zeta\, \cS(\varphi_0^{-1}(\zeta))$ has a removable singularity at $\zeta = 0$ and extends to $C(\overline{\D}) \cap \cO(\D)$, satisfying $h(\zeta) = \zeta\,\overline{\varphi_0^{-1}(\zeta)}$ for every $\zeta \in \T$. Expanding $\varphi_0^{-1}(\zeta) = \sum_{n=0}^{\infty} c_n \zeta^n$ in $\D$ (with $c_0 = \lambda_0$ and $c_1 = (\varphi_0^{-1})'(0) > 0$), Cauchy's theorem gives for every integer $n \ge 2$:
 \[
-\overline{a_n} = \frac{1}{2\pi}\int_0^{2\pi} \overline{\psi(e^{i\theta})} e^{in\theta}\,d\theta
-= \frac{1}{2\pi i}\int_{\T} \zeta^{n-2} \bigl(\zeta \overline{\psi(\zeta)}\bigr)\,d\zeta
+\overline{c_n} = \frac{1}{2\pi}\int_0^{2\pi} \overline{\varphi_0^{-1}(e^{i\theta})} e^{in\theta}\,d\theta
+= \frac{1}{2\pi i}\int_{\T} \zeta^{n-2} \bigl(\zeta \overline{\varphi_0^{-1}(\zeta)}\bigr)\,d\zeta
 = \frac{1}{2\pi i}\int_{\T} \zeta^{n-2} h(\zeta)\,d\zeta = 0.
 \]
-Hence $a_n = 0$ for all $n \ge 2$, so $\psi(\zeta) = \lambda_0 + a_1 \zeta$ and $\Omega = \psi(\D) = D(\lambda_0, a_1)$ is a bounded open disk. Moreover, by Lemma~\ref{lem:rational}(c), every point $s \in \psm\Omega \setminus \sigma(A_{22})$ (a dense subset of $\partial\Omega$) lies in $W(A)$; since $W(A)$ is compact and convex with $W(A) \subset \overline{\Omega}$, it follows that $W(A) = \overline{\Omega}$.
+Hence $c_n = 0$ for all $n \ge 2$, so $\varphi_0^{-1}(\zeta) = \lambda_0 + c_1 \zeta$ and $\Omega = D(\lambda_0, R)$ with $R := c_1 > 0$ is a bounded open disk (whose unique Schwarz function is $\cS(z) = \bar\lambda_0 + R^2 / (z - \lambda_0)$). Moreover, by Lemma~\ref{lem:rational}(c), every point $s \in \psm\Omega \setminus \sigma(A_{22})$ (a dense subset of $\partial\Omega$) lies in $W(A)$; since $W(A)$ is compact and convex with $W(A) \subset \overline{\Omega}$, it follows that $W(A) = \overline{\Omega}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:interior}]
 Combining Lemma~\ref{lem:double-layer}, Corollary~\ref{cor:pos-alpha}, Lemma~\ref{lem:no-flat}, Lemma~\ref{lem:rational}, and Lemma~\ref{lem:schwarz} immediately establishes that $\Omega$ is a bounded open disk and $W(A) = \overline{\Omega}$.
 \end{proof}
 
-\section{Global Resolution of Open Problem 8 in All Dimensions}
+\section{Global Resolution of Open Problem 8 and Self-Contained \texorpdfstring{$3 \times 3$}{3x3} Classification}
 
 We now upgrade Theorem~\ref{thm:interior} to Theorem~\ref{thm:main} by strong induction on the dimension $d \ge 1$, eliminating both boundary-pinch and block-splitting maximizing sequences without any smoothness hypotheses on $\partial\Omega$. We begin with two elementary lemmas.
 
 \begin{lemma}[Sylvester Decoupling]\label{lem:sylvester}
-Let $T_n \in M_k(\C)$, $S_n \in M_{d-k}(\C)$, and $C_n \in M_{k, d-k}(\C)$ ($1 \le k \le d - 1$) be sequences converging to $T$, $S$, and $0$, respectively, such that $\sigma(T) \cap \sigma(S) = \emptyset$. Set $B_n := \bigl(\begin{smallmatrix} T_n & C_n \\ 0 & S_n \end{smallmatrix}\bigr)$. Then for all sufficiently large $n$:
+Let $T_n \in M_k(\C)$, $S_n \in M_{d-k}(\C)$, and $C_n \in M_{k, d-k}(\C)$ ($1 \le k \le d - 1$) be sequences converging to $T_0$, $S_0$, and $0$, respectively, such that $\sigma(T_0) \cap \sigma(S_0) = \emptyset$. Set $B_n := \bigl(\begin{smallmatrix} T_n & C_n \\ 0 & S_n \end{smallmatrix}\bigr)$. Then for all sufficiently large $n$:
 \begin{enumerate}[label=(\alph*)]
 \item There exists a unique matrix $M_n \in M_{k, d-k}(\C)$ solving the Sylvester equation $M_n S_n - T_n M_n = C_n$, and $\lim_{n \to \infty} \|M_n\| = 0$.
 \item Setting $L_n := \bigl(\begin{smallmatrix} I_k & M_n \\ 0 & I_{d-k} \end{smallmatrix}\bigr)$, one has $L_n^{-1} = \bigl(\begin{smallmatrix} I_k & -M_n \\ 0 & I_{d-k} \end{smallmatrix}\bigr)$ and $B_n = L_n \operatorname{diag}(T_n, S_n) L_n^{-1}$. Consequently, for every holomorphic function $f$ defined on a neighborhood of $\sigma(B_n)$,
@@ -552,7 +580,7 @@ while $W(T_n) \subseteq W(B_n)$ and $W(S_n) \subseteq W(B_n)$.
 \end{lemma}
 
 \begin{proof}
-(a) Since $\sigma(T) \cap \sigma(S) = \emptyset$, the linear Sylvester operator $\mathcal{L}(X) := X S - T X$ on $M_{k, d-k}(\C)$ is invertible. By continuity, $\mathcal{L}_n(X) := X S_n - T_n X$ is invertible for all large $n$ with $\mathcal{L}_n^{-1} \to \mathcal{L}^{-1}$, so $M_n := \mathcal{L}_n^{-1}(C_n) \to \mathcal{L}^{-1}(0) = 0$.
+(a) Since $\sigma(T_0) \cap \sigma(S_0) = \emptyset$, the linear Sylvester operator $\mathcal{L}(X) := X S_0 - T_0 X$ on $M_{k, d-k}(\C)$ is invertible. By continuity, $\mathcal{L}_n(X) := X S_n - T_n X$ is invertible for all large $n$ with $\mathcal{L}_n^{-1} \to \mathcal{L}^{-1}$, so $M_n := \mathcal{L}_n^{-1}(C_n) \to \mathcal{L}^{-1}(0) = 0$.
 
 (b) Direct block multiplication gives $L_n \operatorname{diag}(T_n, S_n) L_n^{-1} = \bigl(\begin{smallmatrix} T_n & M_n S_n - T_n M_n \\ 0 & S_n \end{smallmatrix}\bigr) = B_n$. Hence $f(B_n) = L_n \operatorname{diag}(f(T_n), f(S_n)) L_n^{-1}$. Since $\|L_n\| \le 1 + \|M_n\|$ and $\|L_n^{-1}\| \le 1 + \|M_n\|$, the norm bound follows immediately. Because $T_n$ and $S_n$ are principal compressions of $B_n$, their numerical ranges satisfy $W(T_n), W(S_n) \subseteq W(B_n)$.
 \end{proof}
@@ -577,7 +605,7 @@ If $\Omega$ is bounded, passing to a subsequence gives $c_n \to c_\infty \in \ov
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-If $\Omega = D(c, R)$ is a bounded open disk and $d \ge 2$, then $A = \bigl(\begin{smallmatrix} c & 2R \\ 0 & c \end{smallmatrix}\bigr) \oplus c I_{d-2}$ has $W(A) = \overline{\Omega}$ and $r(z) = (z - c) / R$ satisfies $\|r(A)\| = 2$, while Theorem~\ref{thm:telescoping}(a) (via Lemma~\ref{lem:double-layer}) gives $C(\Omega, d) \le C_{H^\infty}(\Omega, d) \le 2$; hence $C(\Omega, d) = 2$.
+If $\Omega = D(c, R)$ is a bounded open disk and $d \ge 2$, then $A = \bigl(\begin{smallmatrix} c & 2R \\ 0 & c \end{smallmatrix}\bigr) \oplus c I_{d-2}$ has $W(A) = \overline{\Omega}$ and $\sigma(A) = \{c\} \subset \Omega$, and $r(z) = (z - c) / R$ satisfies $\|r(A)\| = 2$ (using the $A_\varepsilon$ remark of Section~2.1 to achieve $\|r(A_\varepsilon)\| = 2(1 - \varepsilon) \to 2$ with $W(A_\varepsilon) \subset \Omega$), while Lemma~\ref{lem:double-layer}(a) gives $C(\Omega, d) \le C_{H^\infty}(\Omega, d) \le 2$; hence $C(\Omega, d) = 2$.
 
 For the converse, we prove by strong induction on $d \ge 1$ that for every nonempty proper open convex domain $\Omega \subsetneq \C$ which is not a bounded open disk,
 \[
@@ -591,7 +619,7 @@ c_n := \frac{1}{d}\tr(A_n) \in W(A_n) \subset \Omega, \qquad r_n := \|A_n - c_n 
 \]
 For all sufficiently large $n$, $r_n > 0$ (since $A_n = c_n I$ gives $\|f_n(A_n)\| \le 1 < 2$). Define the affinely normalized matrices, domains, and functions
 \[
-\widetilde A_n := \frac{A_n - c_n I}{r_n}, \qquad \widetilde\Omega_n := \frac{\Omega - c_n}{r_n}, \qquad \widetilde f_n(w) := f_n(c_n + r_n w).
+\widetilde A_n := \frac{A_n - c_n I}{r_n}, \qquad \widetilde\Omega_n := \frac{\Omega - c_n}{r_n}, \qquad \widetilde f_n(z) := f_n(c_n + r_n z).
 \]
 Then $\tr(\widetilde A_n) = 0$, $\|\widetilde A_n\| = 1$, $0 \in W(\widetilde A_n) \subset \widetilde\Omega_n \cap \overline{D(0, 1)}$, $\|\widetilde f_n\|_{\infty, \widetilde\Omega_n} \le 1$, and $\|\widetilde f_n(\widetilde A_n)\| = \|f_n(A_n)\| \to 2$. Passing to a subsequence via compactness of the unit sphere in $M_d(\C)$ and Lemma~\ref{lem:blaschke}, we obtain $\widetilde A_n \to \widetilde A \in M_d(\C)$ with $\tr(\widetilde A) = 0$ and $\|\widetilde A\| = 1$, together with a closed convex set $K \subset \C$ satisfying Lemma~\ref{lem:blaschke}(a)-(c). Because $W(\widetilde A_n) \subset K_{n, 2}$ and $W(\widetilde A_n) \to W(\widetilde A)$ in the Hausdorff metric, we have $W(\widetilde A) \subset K$. Note that $\widetilde A$ is not a scalar multiple of $I$, since $\tr(\widetilde A) = 0$ and $\|\widetilde A\| = 1$.
 
@@ -603,7 +631,7 @@ Because $K$ is convex with empty interior, $K$ is contained in a straight line i
 \[
 U_n^* \widetilde A_n U_n = \begin{pmatrix} T_n & C_n \\ 0 & S_n \end{pmatrix},
 \]
-where the $k$ eigenvalues of $T_n$ (counted with multiplicity) converge to $\lambda_1$ and the $d - k$ eigenvalues of $S_n$ remain bounded away from $\lambda_1$. Passing to a subsequence by compactness of $U(d)$, $U_n \to U \in U(d)$, so $U_n^* \widetilde A_n U_n \to U^* \widetilde A U = \bigl(\begin{smallmatrix} T & C \\ 0 & S \end{smallmatrix}\bigr)$ with $\sigma(T) = \{\lambda_1\}$ and $\lambda_1 \notin \sigma(S)$. Because $U^* \widetilde A U$ is both upper triangular and normal, it is diagonal, hence $C = 0$, so $C_n \to 0$.
+where the $k$ eigenvalues of $T_n$ (counted with multiplicity) converge to $\lambda_1$ and the $d - k$ eigenvalues of $S_n$ remain bounded away from $\lambda_1$. Passing to a subsequence by compactness of $U(d)$, $U_n \to U \in U(d)$, so $U_n^* \widetilde A_n U_n \to U^* \widetilde A U = \bigl(\begin{smallmatrix} T_0 & C_0 \\ 0 & S_0 \end{smallmatrix}\bigr)$ with $\sigma(T_0) = \{\lambda_1\}$ and $\lambda_1 \notin \sigma(S_0)$. Because $U^* \widetilde A U$ is both upper triangular and normal, it is diagonal, hence $C_0 = 0$, so $C_n \to 0$.
 
 By Lemma~\ref{lem:sylvester}, $M_n \to 0$ and for all large $n$,
 \[
@@ -618,20 +646,20 @@ by the inductive hypothesis, a contradiction.
 
 \medskip
 \noindent\textbf{Case 2: $\intr(K) \ne \emptyset$ and $\sigma(\widetilde A) \cap \partial K \ne \emptyset$.}
-Choose a boundary eigenvalue $\zeta \in \sigma(\widetilde A) \cap \partial K$ of algebraic multiplicity $k$. Let $U_n \in U(d)$ put $\widetilde A_n$ into ordered Schur upper-triangular form $U_n^* \widetilde A_n U_n = \bigl(\begin{smallmatrix} T_n & C_n \\ 0 & S_n \end{smallmatrix}\bigr)$ where the $k$ eigenvalues of $T_n$ converge to $\zeta$ and the $d - k$ eigenvalues of $S_n$ stay bounded away from $\zeta$. Passing to a subsequence with $U_n \to U \in U(d)$, we obtain $U^* \widetilde A U = \bigl(\begin{smallmatrix} T & C \\ 0 & S \end{smallmatrix}\bigr)$ upper triangular with diagonal entries $(U^* \widetilde A U)_{ii} = \zeta$ for $1 \le i \le k$ and $\zeta \notin \sigma(S)$.
+Choose a boundary eigenvalue $\zeta \in \sigma(\widetilde A) \cap \partial K$ of algebraic multiplicity $k$. Let $U_n \in U(d)$ put $\widetilde A_n$ into ordered Schur upper-triangular form $U_n^* \widetilde A_n U_n = \bigl(\begin{smallmatrix} T_n & C_n \\ 0 & S_n \end{smallmatrix}\bigr)$ where the $k$ eigenvalues of $T_n$ converge to $\zeta$ and the $d - k$ eigenvalues of $S_n$ stay bounded away from $\zeta$. Passing to a subsequence with $U_n \to U \in U(d)$, we obtain $U^* \widetilde A U = \bigl(\begin{smallmatrix} T_0 & C_0 \\ 0 & S_0 \end{smallmatrix}\bigr)$ upper triangular with diagonal entries $(U^* \widetilde A U)_{ii} = \zeta$ for $1 \le i \le k$ and $\zeta \notin \sigma(S_0)$.
 
-We claim that every off-diagonal entry $a_{ij} := (U^* \widetilde A U)_{ij}$ with $1 \le i \le k$ and $j > i$ vanishes (cf. \cite[Lemma 5.2]{Crouzeix2016}). Indeed, since $\zeta \in \partial K$ and $K$ is convex, there exists a unit outward normal $n_0 \in \T$ to a supporting line of $K$ at $\zeta$, so $\re(\bar n_0 (w - \zeta)) \le 0$ for all $w \in K$. For any $\mu \in \C$, testing $v = (e_i + \mu e_j) / \sqrt{1 + |\mu|^2}$ in $W(U^* \widetilde A U) = W(\widetilde A) \subset K$ gives
+We claim that every off-diagonal entry $a_{ij} := (U^* \widetilde A U)_{ij}$ with $1 \le i \le k$ and $j > i$ vanishes (cf. \cite[Lemma 5.2]{Crouzeix2016}). Indeed, since $\zeta \in \partial K$ and $K$ is convex, there exists a unit outward normal $n_0 \in \T$ to a supporting line of $K$ at $\zeta$, so $\re(\bar n_0 (z - \zeta)) \le 0$ for all $z \in K$. For any $\mu \in \C$, testing $v = (e_i + \mu e_j) / \sqrt{1 + |\mu|^2}$ in $W(U^* \widetilde A U) = W(\widetilde A) \subset K$ gives
 \[
 \re\Bigl(\bar n_0 \bigl(\mu a_{ij} + |\mu|^2 (a_{jj} - \zeta)\bigr)\Bigr) \le 0 \qquad \forall \mu \in \C.
 \]
-Letting $|\mu| \to 0$ with arbitrary $\arg\mu$ forces $a_{ij} = 0$. In particular, $T = \zeta I_k$ and $C = 0$. Since $\widetilde A$ is non-scalar, $k < d$, so $1 \le k \le d - 1$, $C_n \to 0$, and $\sigma(T) \cap \sigma(S) = \emptyset$. Applying Lemma~\ref{lem:sylvester} identically to Case~1 yields $2 \le \max(C_{H^\infty}(\Omega, k), C_{H^\infty}(\Omega, d - k)) < 2$, a contradiction.
+Letting $|\mu| \to 0$ with arbitrary $\arg\mu$ forces $a_{ij} = 0$. In particular, $T_0 = \zeta I_k$ and $C_0 = 0$. Since $\widetilde A$ is non-scalar, $k < d$, so $1 \le k \le d - 1$, $C_n \to 0$, and $\sigma(T_0) \cap \sigma(S_0) = \emptyset$. Applying Lemma~\ref{lem:sylvester} identically to Case~1 yields $2 \le \max(C_{H^\infty}(\Omega, k), C_{H^\infty}(\Omega, d - k)) < 2$, a contradiction.
 
 \medskip
 \noindent\textbf{Case 3: $\widetilde\Omega := \intr(K) \ne \emptyset$ and $\sigma(\widetilde A) \subset \widetilde\Omega$.}
 Since $K$ is closed and convex with nonempty interior, $\overline{\widetilde\Omega} = K$, so $W(\widetilde A) \subset \overline{\widetilde\Omega}$. By Lemma~\ref{lem:blaschke}(b), every compact subset $L \subset \widetilde\Omega$ satisfies $L \subset \widetilde\Omega_n$ for all sufficiently large $n$, where $\|\widetilde f_n\|_{\infty, \widetilde\Omega_n} \le 1$. By Montel's theorem and a diagonal extraction over a compact exhaustion of $\widetilde\Omega$, a subsequence of $\widetilde f_n$ converges locally uniformly on $\widetilde\Omega$ to a holomorphic function $\widetilde f \in H^\infty(\widetilde\Omega)$ with $\|\widetilde f\|_{\infty, \widetilde\Omega} \le 1$. Choosing a compact positively oriented contour $\Gamma \subset \widetilde\Omega$ enclosing $\sigma(\widetilde A)$ (hence enclosing $\sigma(\widetilde A_n)$ for all large $n$), Cauchy's integral formula gives
 \[
-\widetilde f_n(\widetilde A_n) = \frac{1}{2\pi i}\int_{\Gamma} \widetilde f_n(w)(wI - \widetilde A_n)^{-1}\,dw
-\longrightarrow \frac{1}{2\pi i}\int_{\Gamma} \widetilde f(w)(wI - \widetilde A)^{-1}\,dw = \widetilde f(\widetilde A),
+\widetilde f_n(\widetilde A_n) = \frac{1}{2\pi i}\int_{\Gamma} \widetilde f_n(z)(zI - \widetilde A_n)^{-1}\,dz
+\longrightarrow \frac{1}{2\pi i}\int_{\Gamma} \widetilde f(z)(zI - \widetilde A)^{-1}\,dz = \widetilde f(\widetilde A),
 \]
 so $\|\widetilde f(\widetilde A)\| = 2$.
 If $\widetilde\Omega = \C$, then Liouville's theorem forces $\widetilde f$ to be constant, contradicting $\|\widetilde f(\widetilde A)\| = 2 > 1$. Hence $\widetilde\Omega \subsetneq \C$ is a nonempty proper open convex domain. By Theorem~\ref{thm:interior}, $\widetilde\Omega$ must be a bounded open disk, contradicting Lemma~\ref{lem:blaschke}(c).
@@ -640,14 +668,33 @@ All three cases yield a contradiction. Hence $C_{H^\infty}(\Omega, d) < 2$, comp
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:psi}]
-(a) Let $A \in M_d(\C)$ ($d \ge 2$) satisfy $\psi(A) = 2$. If $\intr(W(A)) = \emptyset$, then $W(A)$ lies on a straight line, so $A$ is normal and $\psi(A) = 1 < 2$, contradiction. Thus $\Omega := \intr(W(A))$ is a nonempty bounded open convex domain with $\overline{\Omega} = W(A)$. Since every polynomial $p$ with $|p| \le 1$ on $W(A)$ satisfies $|p| \le 1$ on $\Omega$, we have $2 = \psi(A) \le C(\Omega, d) \le 2$, so $C(\Omega, d) = 2$. By Theorem~\ref{thm:main}, $\Omega$ is an open disk, whence $W(A) = \overline{\Omega}$ is a closed disk of positive radius.
+(a) Let $A \in M_d(\C)$ ($d \ge 2$) satisfy $\psi(A) = 2$. If $\intr(W(A)) = \emptyset$, then $W(A)$ lies on a straight line, so $A$ is normal and $\psi(A) = 1 < 2$, contradiction. Thus $\Omega := \intr(W(A))$ is a nonempty bounded open convex domain with $\overline{\Omega} = W(A)$. Since every polynomial $p$ with $|p| \le 1$ on $W(A)$ satisfies $|p| \le 1$ on $\Omega$, we have $2 = \psi(A) \le C(\Omega, d) \le 2$ (using the $A_\varepsilon$ approximation of Section~2.1, since $p(A_\varepsilon) \to p(A)$ for every polynomial $p$), so $C(\Omega, d) = 2$. By Theorem~\ref{thm:main}, $\Omega$ is an open disk, whence $W(A) = \overline{\Omega}$ is a closed disk of positive radius.
 
-(b) For $d = 3$, if $\psi(A) = 2$, then by part~(a) $W(A) = \overline{D(\lambda_0, R)}$ for some $\lambda_0 \in \C$ and $R > 0$. The affinely normalized matrix $A_1 := (A - \lambda_0 I) / R$ satisfies $W(A_1) = \overline{\D}$ and $\psi(A_1) = \psi(A) = 2$, so by \cite[Lemma 10.2]{Crouzeix2016} $A_1$ is unitarily similar to $e^{i\psi} A_0$ ($\psi \in \R$) for a matrix $A_0$ in Family~1 or Family~2; setting $\alpha := R e^{i\psi} \in \C \setminus \{0\}$ gives $A = \lambda_0 I + \alpha U^* A_0 U$. Conversely, since $\psi(\lambda_0 I + \alpha U^* A_0 U) = \psi(A_0)$ for all $\lambda_0 \in \C$, $\alpha \in \C \setminus \{0\}$, and $U \in U(3)$, any matrix in Family~1 attains $\|A_0\| = 2$ with $f(z) = z$ on $W(A_0) = \overline{\D}$; any matrix in Family~2 with $\phi \in [0, \pi/2)$ attains $\|f(A_0)\| = 2$ with the degree-$2$ Blaschke product $f(z) = z(z + \sin\phi) / (1 + z\sin\phi)$ (which is approximated uniformly on $\overline{\D}$ by polynomials), and $\phi = \pi/2$ coincides with Family~1 at $\xi = -1$.
+(b) We give a completely self-contained proof directly from part~(a) and Lemma~\ref{lem:schwarz}. For the ``if'' direction, note that $\psi(\lambda_0 I + \gamma U^* A_0 U) = \psi(A_0)$ for all $\lambda_0 \in \C$, $\gamma \in \C \setminus \{0\}$, and $U \in U(3)$. Any matrix $A_0$ in Family~1 satisfies $W(A_0) = \overline{\D}$ and $\|A_0\| = 2$ (with $p(z) = z$). Any matrix $A_0$ in Family~2 with $\phi \in [0, \pi/2)$ satisfies $W(A_0) = \overline{\D}$ (as verified by Ando's factorization or directly since $I - \re(e^{-i\theta} A_0) \ge 0$ for all $\theta$) and attains $\|f(A_0)\| = 2$ for the degree-$2$ Blaschke product $f(z) = z(z + \sin\phi) / (1 + z\sin\phi)$ (which is a uniform limit of polynomials on $\overline{\D}$), while $\phi = \pi/2$ coincides with Family~1 at $\xi = -1$.
+
+For the ``only if'' direction, suppose $A \in M_3(\C)$ satisfies $\psi(A) = 2$. By part~(a), $W(A) = \overline{D(\lambda_0, R)}$ for some $\lambda_0 \in \C$ and $R > 0$. Setting $A_1 := (A - \lambda_0 I) / R$, we have $W(A_1) = \overline{\D}$ and $\psi(A_1) = 2$. We split into two cases.
+
+\emph{Case A: $\sigma(A_1) \cap \T \ne \emptyset$.} Pick $\xi \in \sigma(A_1) \cap \T$. Putting $A_1$ in upper-triangular Schur form with $\xi$ in the $(1, 1)$ entry, the supporting-line argument of Case~2 in Theorem~\ref{thm:main} forces the off-diagonal entries in row~1 to vanish, so $A_1$ is unitarily similar to $(\xi) \oplus A_2$ for some $A_2 \in M_2(\C)$ with $W(A_2) \subset \overline{\D}$. Then $2 = \psi(A_1) = \max(1, \psi(A_2)) = \psi(A_2)$, so by part~(a) for $d = 2$, $W(A_2)$ is a closed disk $\overline{D(c_2, R_2)} \subset \overline{\D}$. Since $W(A_1) = \conv(\{\xi\}, \overline{D(c_2, R_2)}) = \overline{\D}$ has no corner at $\xi$, we must have $\overline{D(c_2, R_2)} = \overline{\D}$. For any $2 \times 2$ matrix $A_2$ whose numerical range is the unit disk $\overline{\D}$, the eigenvalues of $A_2$ are the foci of the ellipse $W(A_2)$, hence both equal $0$; in Schur form $A_2 = \bigl(\begin{smallmatrix} 0 & b \\ 0 & 0 \end{smallmatrix}\bigr)$ with $|b| = 2$, which is unitarily similar to $\bigl(\begin{smallmatrix} 0 & 2 \\ 0 & 0 \end{smallmatrix}\bigr)$. Permuting coordinates yields Family~1 with $|\xi| = 1$.
+
+\emph{Case B: $\sigma(A_1) \subset \D$.} Choose polynomials $p_n$ with $\|p_n\|_{\infty, \D} \le 1$ and $\|p_n(A_1)\| \to 2$. By Montel's theorem, a subsequence converges locally uniformly on $\D$ to some $f \in H^\infty(\D)$ with $\|f\|_{\infty, \D} \le 1$ and $\|f(A_1)\| = 2$. Applying Lemma~\ref{lem:rational} and Lemma~\ref{lem:schwarz} to $(A_1, f, \D)$ in the orthonormal basis $\{y, x, e_3\}$ yields two subcases:
+\begin{itemize}
+\item \emph{Subcase B1 ($w_1 = w_2 = 0$, or $u = v = 0$).} By symmetry via $A_1^*$, assume $w_1 = w_2 = 0$. By Case~1 of Lemma~\ref{lem:schwarz}, $\D = D(\lambda_1, |a_{12}| / 2)$, so $\lambda_1 = 0$ and $a_{12} = 2 e^{i\beta}$ ($\beta \in \R$), while $\mu := A_{22} \in \D$ (as $\sigma(A_1) \subset \D$). For every $\theta \in \R$, $W(A_1) = \overline{\D}$ implies $H_\theta := I_3 - \re(e^{-i\theta} A_1) \ge 0$. The vector $z_\theta := (1, e^{i(\theta - \beta)}, 0)^T$ satisfies $\langle H_\theta z_\theta, z_\theta \rangle = 0$, hence $H_\theta z_\theta = 0$. Reading entry~3 of $H_\theta z_\theta = 0$ yields $-\frac{1}{2} e^{i\theta}(u + e^{i(\theta - \beta)} v) = 0$ for every $\theta \in \R$, which forces $u = v = 0$. Conjugating by $\operatorname{diag}(e^{i\beta}, 1, 1)$ and swapping the second and third basis vectors puts $A_1$ in Family~1 with $\xi = \mu \in \D$.
+\item \emph{Subcase B2 ($w_1 = 0$, $v = 0$, $u \ne 0$, $w_2 \ne 0$).} By Lemma~\ref{lem:schwarz}, the unique simple pole of the Schwarz function $\cS(z) = 1/z$ of $\D$ is at $\lambda_1 = 0$, so $A_1 = \bigl(\begin{smallmatrix} 0 & a_{12} & \bar u \\ 0 & 0 & 0 \\ 0 & w_2 & \mu \end{smallmatrix}\bigr)$ with $\mu \in \D$ and $u, w_2 \ne 0$. Conjugating $A_1$ by a diagonal unitary $\operatorname{diag}(e^{i\theta_1}, e^{i\theta_2}, 1)$ normalizes $u > 0$ and $w_2 > 0$ simultaneously. Equation~\eqref{eq:schwarz-reduced} with $\cS(z) = 1/z$ gives
+\[
+\frac{1}{z} = \bar\mu + \frac{\bigl(a_{12}(z - \mu) + u w_2\bigr) u}{2 w_2 z}
+= \left(\bar\mu + \frac{a_{12} u}{2 w_2}\right) + \frac{u(-a_{12} \mu + u w_2)}{2 w_2 z}.
+\]
+Equating the constant and $1/z$ terms yields $a_{12} = -(2 w_2 / u)\bar\mu$ and $1 = |\mu|^2 + u^2 / 2$, so $u = \sqrt{2(1 - |\mu|^2)}$. Applying the exact same identity to $A_1^*$ (which swaps $u$ and $w_2$ in the basis $\{x, y, e_3\}$ on $\D^* = \D$) gives $w_2 = \sqrt{2(1 - |\mu|^2)} = u$, and therefore $a_{12} = -2\bar\mu$. Write $-\mu = \sin\phi \cdot e^{i\theta_0}$ with $\phi \in [0, \pi/2)$ and $\theta_0 \in \R$, so $u = w_2 = \sqrt{2}\cos\phi$ and $a_{12} = 2\sin\phi \cdot e^{-i\theta_0}$. Multiplying $A_1$ by $e^{-i\theta_0}$, conjugating by the diagonal unitary $D_0 := \operatorname{diag}(e^{-i\theta_0}, e^{i\theta_0}, 1)$, and swapping basis vectors $2 \leftrightarrow 3$ produces
+\[
+e^{-i\theta_0} U_0^* A_1 U_0 = \begin{pmatrix} 0 & \sqrt{2}\cos\phi & 2\sin\phi \\ 0 & -\sin\phi & \sqrt{2}\cos\phi \\ 0 & 0 & 0 \end{pmatrix},
+\]
+which is Family~2 with $\gamma := R e^{i\theta_0} \in \C \setminus \{0\}$. \qedhere
+\end{itemize}
 \end{proof}
 
-\section{Explicit Exact Witnesses, Obstructions, and Computational Verification}
+\section{Explicit Exact Witnesses, Test Cases, and Computational Verification}
 
-To illustrate the exact algebraic mechanism of Theorem~\ref{thm:interior} and confirm every constant across independent verification layers, we record explicit closed-form rational witnesses and non-disk obstructions.
+To illustrate the exact algebraic mechanism of Theorem~\ref{thm:interior} and Corollary~\ref{cor:psi} and check every algebraic identity across independent computational layers, we record explicit closed-form rational witnesses and non-disk test cases.
 
 \subsection{Exact \texorpdfstring{$\Q[\sqrt{2}]$}{Q[sqrt(2)]} extremizers for Crouzeix's Family 2 (\texorpdfstring{$d = 3$}{d = 3})}
 
@@ -662,37 +709,37 @@ Solving \eqref{eq:schwarz-reduced} directly over the rational function field yie
 \end{equation}
 where $c_0 = \bar\mu + \frac{a_{12} u}{2 w_2}$ and $R^2 = \frac{u(a_{12}(\lambda_0 - \mu) + \bar u w_2)}{2 w_2}$, exhibiting explicitly the exact cancellation of the potential pole at $z = \mu$ proved in Lemma~\ref{lem:schwarz} for all $d \ge 3$.
 
-Specializing to Crouzeix's Family~2 in the reducing basis $\{y, x, e_\perp\} = \{e_1, e_3, e_2\}$ sets $\lambda_0 = 0$, $\mu = -s$, $a_{12} = 2s$, and $u = w_2 = c\sqrt{2}$ where $c = \cos\phi$, $s = \sin\phi$ ($c^2 + s^2 = 1$, $c > 0$). Equation \eqref{eq:d3-schwarz-exact} immediately collapses to $c_0 = 0$ and $R^2 = s^2 + c^2 = 1$, i.e., $\cS(z) = 1/z$ (the exact unit disk $\D$), while Lemma~\ref{lem:rational}(c) yields $f(z) = \frac{z(z + s)}{1 + s z}$ and $f(A) = \bigl(\begin{smallmatrix} 0 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{smallmatrix}\bigr)$. Selecting rational Pythagorean triples $(c, s) = (3/5, 4/5)$ (Witness~W1: $a_{12} = 8/5$, $\mu = -4/5$, $u = w_2 = 3\sqrt{2}/5$) and $(c, s) = (5/13, 12/13)$ (Witness~W2: $a_{12} = 24/13$, $\mu = -12/13$, $u = w_2 = 5\sqrt{2}/13$) produces exact $\Q[\sqrt{2}]$ witnesses where $P_{\D}(s)(y - f(s) x) = 0$ and $\langle A u(s), u(s) \rangle / \|u(s)\|^2 = s$ hold algebraically at every rational unimodular boundary point tested, including $s \in \{(3 + 4i)/5,\ (-5 + 12i)/13,\ i,\ -1\}$.
+Specializing to Crouzeix's Family~2 in the reducing basis $\{y, x, e_\perp\} = \{e_1, e_3, e_2\}$ sets $\lambda_0 = 0$, $\mu = -s_\phi$, $a_{12} = 2 s_\phi$, and $u = w_2 = c_\phi \sqrt{2}$, where $c_\phi = \cos\phi$, $s_\phi = \sin\phi$ ($c_\phi^2 + s_\phi^2 = 1$, $c_\phi > 0$). Equation \eqref{eq:d3-schwarz-exact} immediately collapses to $c_0 = 0$ and $R^2 = s_\phi^2 + c_\phi^2 = 1$, i.e., $\cS(z) = 1/z$ (the exact unit disk $\D$), while Lemma~\ref{lem:rational}(c) yields $f(z) = \frac{z(z + s_\phi)}{1 + s_\phi z}$ and $f(A) = \bigl(\begin{smallmatrix} 0 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{smallmatrix}\bigr)$. Selecting rational Pythagorean triples $(c_\phi, s_\phi) = (3/5, 4/5)$ (Witness~W1: $a_{12} = 8/5$, $\mu = -4/5$, $u = w_2 = 3\sqrt{2}/5$) and $(c_\phi, s_\phi) = (5/13, 12/13)$ (Witness~W2: $a_{12} = 24/13$, $\mu = -12/13$, $u = w_2 = 5\sqrt{2}/13$) produces exact $\Q[\sqrt{2}]$ witnesses where $P_{\D}(s)(y - f(s) x) = 0$ and $\langle A w(s), w(s) \rangle / \|w(s)\|^2 = s$ hold algebraically at every rational unimodular boundary point tested, including $s \in \{(3 + 4i)/5,\ (-5 + 12i)/13,\ i,\ -1\}$.
 
-\subsection{Exact rational non-disk obstructions and multiprecision checks}
+\subsection{Explicit rational test cases and multiprecision checks}
 
 \begin{enumerate}[label=(\roman*)]
-\item \emph{Exact rational $2 \times 2$ ellipse witness:} For the Pythagorean ellipse $E_b = \{x + i y \in \C : x^2 + (y/b)^2 < 1\}$ with $b = 3/5$ and focal distance $c = 4/5$, the matrix $A = \bigl(\begin{smallmatrix} 4/5 & 6/5 \\ 0 & -4/5 \end{smallmatrix}\bigr)$ satisfies $W(A) = \overline{E_{3/5}}$ and $A^* A = \frac{1}{25}\bigl(\begin{smallmatrix} 16 & 24 \\ 24 & 52 \end{smallmatrix}\bigr)$, with $\tr(A^* A) = 68/25$, $\det(A^* A) = 256/625$, and exact singular values $\sigma_{\max}(A) = 8/5 < 2$ (for the coordinate map $f(z) = z$) and $\sigma_{\min}(A) = 2/5$, while $\psi(A) < 2$ strictly by Theorem~\ref{thm:main} (and \cite{Crouzeix2004}).
-\item \emph{Exact rational perturbation of Family~2 Witness~W1:} Replacing $\mu = -4/5$ by $\mu_{\mathrm{pert}} = -7/10$ while keeping $a_{12} = 8/5$ and $u = w_2 = 3\sqrt{2}/5$ moves the Schwarz parameters in \eqref{eq:d3-schwarz-exact} to $c_0 = 1/10 \ne 0$ and $R^2 = 23/25 \ne 1$. At 50-digit precision, $W(A_{\mathrm{pert}})$ is strictly non-circular with vertical-to-horizontal half-width discrepancy $h(\pi/2) - \frac{1}{2}(h(0) + h(\pi)) \approx 0.0395313644$, and the double-layer boundary nullity residual $\|P_{\D}(s)(y - f(s) x)\|$ at $s = (3 + 4i)/5$ jumps from $0$ to $\approx 0.0087423563 > 0.008$.
-\item \emph{Exact recession mass on sectors and the strip:} At 50-digit precision via numerical quadrature, the boundary double-layer mass $\int_{\partial S_\alpha} P_{S_\alpha}(s)\,|ds|$ matches $(2 - 2\alpha/\pi) I$ to more than 35 decimal digits for $\alpha = \pi/4$ ($3I/2$, missing atom $\frac{1}{2} I$ at $\infty$) and $\alpha = \pi/6$ ($5I/3$, missing atom $\frac{1}{3} I$ at $\infty$), while for the strip $S_0$ it matches $2 I$ (zero atom at $\infty$) and $\|\phi_{S_0}(A_{\max})\| = \pi/2 < 2$ on the inscribed disk matrix $A_{\max} = \bigl(\begin{smallmatrix} 0 & 2 \\ 0 & 0 \end{smallmatrix}\bigr)$.
+\item \emph{Exact rational $2 \times 2$ ellipse illustration:} For the Pythagorean ellipse $E_b = \{x + i y \in \C : x^2 + (y/b)^2 < 1\}$ with $b = 3/5$ and focal distance $c = 4/5$, the matrix $A = \bigl(\begin{smallmatrix} 4/5 & 6/5 \\ 0 & -4/5 \end{smallmatrix}\bigr)$ satisfies $W(A) = \overline{E_{3/5}}$ and $A^* A = \frac{1}{25}\bigl(\begin{smallmatrix} 16 & 24 \\ 24 & 52 \end{smallmatrix}\bigr)$, with $\tr(A^* A) = 68/25$, $\det(A^* A) = 256/625$, and exact singular values $\sigma_{\max}(A) = 8/5$ and $\sigma_{\min}(A) = 2/5$. Thus the coordinate map $f(z) = z$ gives the exact lower bound $\|A\| = 8/5 < 2$, while Theorem~\ref{thm:main} (and \cite{Crouzeix2004}) gives $\psi(A) < 2$.
+\item \emph{Exact rational perturbation of Family~2 Witness~W1:} Replacing $\mu = -4/5$ by $\mu_{\mathrm{pert}} = -7/10$ while keeping $a_{12} = 8/5$ and $u = w_2 = 3\sqrt{2}/5$ moves the Schwarz parameters in \eqref{eq:d3-schwarz-exact} to $c_0 = 1/10 \ne 0$ and $R^2 = 23/25 \ne 1$. At 50-digit precision, $W(A_{\mathrm{pert}})$ is strictly non-circular with vertical-to-horizontal half-width discrepancy $h(\pi/2) - \frac{1}{2}(h(0) + h(\pi)) \approx 0.0395313644$ (where $h(\theta) := \max_{z \in W(A_{\mathrm{pert}})} \re(e^{-i\theta} z)$). Evaluating the formal boundary operator $P_{\D}^{\mathrm{alg}}(s) := \frac{1}{\pi}\re\bigl(s(sI - A_{\mathrm{pert}})^{-1}\bigr)$ against the unperturbed W1 Blaschke function $f(z) = z(z + 4/5) / (1 + (4/5) z)$ at $s = (3 + 4i)/5$ confirms that the algebraic nullity relation breaks strictly: $\|P_{\D}^{\mathrm{alg}}(s)(y - f(s) x)\| \approx 0.0087423563 > 0.008$ (versus exact zero on W1).
+\item \emph{Exact recession mass on sectors and the strip:} At 50-digit precision via numerical quadrature, the boundary double-layer mass $\int_{\partial S_\alpha} P_{S_\alpha}(s)\,|ds|$ matches $(2 - 2\alpha/\pi) I$ to more than 35 decimal digits for $\alpha = \pi/4$ ($3I/2$, missing atom $\frac{1}{2} I$ at $\infty$) and $\alpha = \pi/6$ ($5I/3$, missing atom $\frac{1}{3} I$ at $\infty$), while for the strip $S_0$ it matches $2 I$ (zero atom at $\infty$) and $\|\varphi_{S_0}(A_{\max})\| = \pi/2 < 2$ on the inscribed disk matrix $A_{\max} = \bigl(\begin{smallmatrix} 0 & 2 \\ 0 & 0 \end{smallmatrix}\bigr)$.
 \end{enumerate}
 
 \subsection{Verification scope and reproducibility}
 
-All verification scripts, tests, and Lean~4 proofs are publicly available under the MIT license at \url{https://github.com/lluiseriksson/crouzeix-disk-rigidity}. Table~\ref{tab:verification} summarizes the exact scope of each verification layer. To maintain complete transparency, we emphasize that the analytic functional-theoretic steps (Carath\'eodory boundary extension, Blaschke selection, Montel's theorem, double-layer integral limits, and Riemann map Fourier pullback) are proved by hand in Sections~2 to~4, whereas the exact algebraic core, rational witnesses, and negative controls are machine-checked across all four computational layers below.
+All verification scripts, tests, and Lean~4 proofs are publicly available under the MIT license at \url{https://github.com/lluiseriksson/crouzeix-disk-rigidity}. Table~\ref{tab:verification} summarizes the exact scope of each computational layer. We emphasize explicitly that the analytic and functional-theoretic arguments (Carath\'eodory boundary extension, Schur-Nevanlinna induction, Blaschke selection, Montel's theorem, double-layer integral limits, and Riemann map Fourier pullback) are proved by hand in Sections~2 to~4; the computational layers independently check the finite algebraic core identities, exact rational witnesses, and adversarial negative controls.
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Summary of independent verification layers in the accompanying repository.}
+\caption{Summary of independent computational verification layers in the accompanying repository.}
 \label{tab:verification}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Layer & Artifact & Verified scope \\
 \midrule
 Exact $\Q$/SymPy & \texttt{verify\_zero\_float.py} & AST $(0, 0, 0)$ zero-float; Thm.~\ref{thm:telescoping}, \\
- & (\texttt{verify/}) & Lem.~\ref{lem:rational} ($d = 3, 4$), Lem.~\ref{lem:schwarz} ($d = 3$), W1/W2, \\
- & & ellipse $8/5$, pert. $(1/10, 23/25)$, Sylvester. \\
+ & (\texttt{verify/}) & Lem.~\ref{lem:rational} ($d = 3, 4$), Lem.~\ref{lem:schwarz} ($d = 3$), Cor.~\ref{cor:psi}(b), \\
+ & & W1/W2, ellipse $8/5$, pert. $(1/10, 23/25)$, Sylvester. \\
 50-digit mpmath & \texttt{hp\_check.py} & Family~2 mass/nullity ($< 10^{-42}$), $S_{\pi/4}, S_{\pi/6}$, \\
  & (\texttt{verify/}) & strip $S_0$ mass $2I$, $W(A_{\mathrm{pert}})$ asymmetry. \\
 Adversarial tests & \texttt{test\_crouzeix\_op8.py} & 10/10 \texttt{pytest -W error} checks including 6 \\
  & (\texttt{tests/}) & negative controls and AST fault injection. \\
-Lean 4.36.0 & \texttt{CrouzeixRigidity.lean} & 17 Init-only theorems (\texttt{-DwarningAsError=true}), \\
+Lean 4.36.0 & \texttt{CrouzeixRigidity.lean} & 18 Init-only theorems (\texttt{-DwarningAsError=true}), \\
  & \texttt{AuditAxioms.lean} & axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. \\
 \bottomrule
 \end{tabular}

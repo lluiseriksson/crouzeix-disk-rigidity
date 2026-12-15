@@ -1,4 +1,4 @@
-# Exact Disk Rigidity for Crouzeix's Constant in All Dimensions: Resolution of Crouzeix's Open Problem 8
+# Exact Disk Rigidity for Crouzeix's Constant in Every Finite Dimension: Resolution of Crouzeix's Open Problem 8
 
 **Author:** Lluis Eriksson  
 **License:** MIT  
@@ -18,7 +18,7 @@ As an immediate corollary, every matrix $A \in M_d(\mathbb{C})$ ($d \ge 2$) achi
 - `verify/verify_zero_float.py`: AST `(0, 0, 0)` exact zero-float symbolic and rational verifier (`sympy` / `fractions.Fraction`).
 - `verify/hp_check.py`: 50-digit multiprecision `mpmath` verification of Family 2 extremizers, double-layer mass identities on disks, sectors $S_{\pi/4}, S_{\pi/6}$, and the strip $S_0$, plus perturbed non-disk obstructions.
 - `tests/test_crouzeix_op8.py`: `pytest -W error` test suite with 10 checks including 6 adversarial negative controls and AST fault injection.
-- `lean/CrouzeixRigidity.lean` and `lean/AuditAxioms.lean`: 17 constructive pure-`Init` Lean 4.36.0 theorems (`-DwarningAsError=true`, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$, zero choice/sorry).
+- `lean/CrouzeixRigidity.lean` and `lean/AuditAxioms.lean`: 18 constructive pure-`Init` Lean 4.36.0 theorems (`-DwarningAsError=true`, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$, zero choice/sorry).
 
 ## Verification Scope
 

@@ -381,4 +381,23 @@ theorem perturbed_family2_obstruction :
     c0_scaled50 = 5 ∧ c0_scaled50 ≠ 0 ∧ R2_scaled100 = 92 ∧ R2_scaled100 ≠ 100 :=
   ⟨by decide, by decide, by decide, by decide⟩
 
+/-- Corollary 1.3(b) (Self-contained 3x3 Family 2 radius equation from S(z) = 1/z):
+    With c0 = 0 (2*w2*mu_bar + a12*u = 0, i.e., a12*u = -2*w2*mu_bar),
+    the cleared-denominator residue identity 2*w2*R^2 = u*(-a12*mu + u*w2)
+    reduces identically to 2*w2*R^2 = 2*w2*(mu*mu_bar) + u*u*w2,
+    i.e., R^2 = |mu|^2 + u^2 / 2. -/
+theorem cor13b_schwarz_disk_radius_identity (a12 u w2 mu mu_bar : Int)
+    (hc0 : 2 * w2 * mu_bar + a12 * u = 0) :
+    u * (-(a12 * mu) + u * w2) = 2 * w2 * (mu * mu_bar) + u * u * w2 := by
+  have ha : a12 * u = -(2 * w2 * mu_bar) := by omega
+  have h1 : u * (-(a12 * mu) + u * w2) = -(a12 * u) * mu + u * u * w2 := by
+    rw [Int.mul_add, Int.mul_neg, Int.neg_mul]
+    congr 1
+    · congr 1
+      ac_rfl
+    · ac_rfl
+  rw [h1, ha, Int.neg_neg]
+  congr 1
+  ac_rfl
+
 end CrouzeixRigidity

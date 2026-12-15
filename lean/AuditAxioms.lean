@@ -17,3 +17,4 @@ import CrouzeixRigidity
 #print axioms CrouzeixRigidity.sylvester_decoupling_similarity
 #print axioms CrouzeixRigidity.ellipse_345_norm_below_two
 #print axioms CrouzeixRigidity.perturbed_family2_obstruction
+#print axioms CrouzeixRigidity.cor13b_schwarz_disk_radius_identity

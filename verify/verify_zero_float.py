@@ -292,6 +292,39 @@ def verify_exact_nondisk_obstructions() -> None:
     print("[PASS] Cert 4: Exact rational ellipse (||A||=8/5), perturbation (c0=1/10, R^2=23/25), and Sylvester decoupling")
 
 
+
+def verify_cor13b_3x3_classification() -> None:
+    """Certify Corollary 1.3(b) self-contained 3x3 Family 2 reduction from S(z) = 1/z."""
+    mu_re, mu_im, u_pos, w2_pos = sp.symbols("mu_re mu_im u_pos w2_pos", real=True, positive=True)
+    mu = mu_re + sp.I * mu_im
+    mu_bar = mu_re - sp.I * mu_im
+    # From c0 = mu_bar + a12 * u_pos / (2 * w2_pos) == 0:
+    a12 = -2 * w2_pos * mu_bar / u_pos
+    # Plug into R^2 = u_pos * (-a12 * mu + u_pos * w2_pos) / (2 * w2_pos):
+    R2 = sp.simplify(u_pos * (-a12 * mu + u_pos * w2_pos) / (2 * w2_pos))
+    # Must equal |mu|^2 + u_pos^2 / 2:
+    assert sp.simplify(R2 - (mu_re**2 + mu_im**2 + u_pos**2 / 2)) == 0
+    # When u_pos = w2_pos = sqrt(2*(1 - |mu|^2)), a12 = -2*mu_bar:
+    # Check diagonal unitary phase cancellation for mu = -s * exp(i*th):
+    s_phi, c_phi, e_th = sp.symbols("s_phi c_phi e_th")
+    # e_th represents exp(i*theta_0), e_th_inv = 1/e_th represents exp(-i*theta_0):
+    A1 = sp.Matrix([
+        [0, 2 * s_phi / e_th, c_phi * sp.sqrt(2)],
+        [0, 0, 0],
+        [0, c_phi * sp.sqrt(2), -s_phi * e_th],
+    ])
+    D = sp.diag(1 / e_th, e_th, 1)
+    D_inv = sp.diag(e_th, 1 / e_th, 1)
+    A_rot = (D_inv * (A1 / e_th) * D).applyfunc(sp.simplify)
+    expected_A_rot = sp.Matrix([
+        [0, 2 * s_phi, c_phi * sp.sqrt(2)],
+        [0, 0, 0],
+        [0, c_phi * sp.sqrt(2), -s_phi],
+    ])
+    assert A_rot == expected_A_rot, f"Phase normalization mismatch: {A_rot}"
+    print("[PASS] Cert 5: Corollary 1.3(b) self-contained 3x3 Family 2 reduction from S(z)=1/z")
+
+
 def main() -> int:
     self_path = Path(__file__).resolve()
     ast_counts = check_ast_zero_float(self_path)
@@ -302,6 +335,7 @@ def main() -> int:
     verify_commutator_and_schur()
     verify_d3_schwarz_and_family2()
     verify_exact_nondisk_obstructions()
+    verify_cor13b_3x3_classification()
     print("VERIFY_ZERO_FLOAT_ALL_PASS")
     return 0
 
