@@ -1,0 +1,58 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip sympy mpmath pytest
+      - name: Run zero-float exact verifier (AST 0,0,0)
+        run: python verify/verify_zero_float.py
+      - name: Run 50-digit multiprecision checks
+        run: python verify/hp_check.py
+      - name: Run pytest with warnings as errors
+        run: pytest -W error -v
+
+  lean4-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 Init-only proofs and audit axioms
+        working-directory: lean
+        run: |
+          lake build CrouzeixRigidity
+          lake env lean AuditAxioms.lean > axioms.txt
+          cat axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+
+          text = Path("axioms.txt").read_text(encoding="utf-8")
+          allowed = {"propext", "Quot.sound"}
+          lines = [ln.strip() for ln in text.splitlines() if "depends on axioms:" in ln or "does not depend on any axioms" in ln]
+          assert len(lines) == 17, f"Expected 17 audited theorems, got {len(lines)}"
+          for ln in lines:
+              m = re.search(r"depends on axioms: \[(.*?)\]", ln)
+              if m:
+                  used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                  bad = used - allowed
+                  assert not bad, f"Disallowed axioms {bad} in: {ln}"
+          src = Path("CrouzeixRigidity.lean").read_text(encoding="utf-8")
+          for tok in ("sorry", "admit", "native_decide", "\naxiom "):
+              assert tok not in src, f"Forbidden token {tok!r} in CrouzeixRigidity.lean"
+          print("LEAN_AXIOM_AUDIT_PASS (17/17 theorems <= {propext, Quot.sound})")
+          PY

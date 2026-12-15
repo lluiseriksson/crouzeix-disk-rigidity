@@ -1,0 +1,19 @@
+import CrouzeixRigidity
+
+#print axioms CrouzeixRigidity.telescoping_square_identity
+#print axioms CrouzeixRigidity.telescoping_step_nonneg
+#print axioms CrouzeixRigidity.rho_dilation_algebraic_bound
+#print axioms CrouzeixRigidity.kappa_two_exact_rigidity
+#print axioms CrouzeixRigidity.commutator_block_elimination_d3
+#print axioms CrouzeixRigidity.commutator_block_elimination_d4
+#print axioms CrouzeixRigidity.schur_complement_gamma_zero_d4
+#print axioms CrouzeixRigidity.schur_complement_diag_equal_d4
+#print axioms CrouzeixRigidity.boundary_row_rationality
+#print axioms CrouzeixRigidity.schwarz_pole_cancellation_d3
+#print axioms CrouzeixRigidity.family2_schwarz_unit_disk
+#print axioms CrouzeixRigidity.family2_exact_fA_identity
+#print axioms CrouzeixRigidity.family2_w1_345
+#print axioms CrouzeixRigidity.family2_w2_51213
+#print axioms CrouzeixRigidity.sylvester_decoupling_similarity
+#print axioms CrouzeixRigidity.ellipse_345_norm_below_two
+#print axioms CrouzeixRigidity.perturbed_family2_obstruction
